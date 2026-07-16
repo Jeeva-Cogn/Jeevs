@@ -1,0 +1,96 @@
+# Repository Structure
+
+Every directory in this repository has exactly one purpose. This document is
+the map; if a path is not listed here, it should not exist.
+
+```
+Jeevs-AI/
+├── README.md                  Project front door: what Jeevs is, subsystem map
+├── pyproject.toml             Package definition, dependencies, tool config
+├── jeevs.config.yaml          This installation's reviewed configuration
+├── .gitignore                 Excludes runtime state, caches, secrets
+│
+├── docs/                      All documentation (see docs/README.md)
+│   ├── README.md              Documentation index and reading order
+│   ├── architecture/          Cross-cutting design documents
+│   │   ├── overview.md        The four planes and the design invariants
+│   │   ├── repository-structure.md   This file
+│   │   ├── runtime.md         Kernel, boot order, anatomy of a request
+│   │   └── governance.md      Authority model, risk levels, Prime's role
+│   └── subsystems/            One production document per subsystem (14)
+│
+└── jeevs/                     The operating system (Python package)
+    ├── __init__.py            Package doc, version, canonical boot order
+    ├── kernel/                Boot lifecycle, subsystem registry, health
+    ├── config/                Schema (pydantic) + layered loader
+    ├── events/                Event types, name catalog, async bus
+    ├── hooks/                 Hook points, registry, chain executor
+    ├── governance/            Risk levels, policies, decision engine
+    ├── context/               Context items, sources, packing assembler
+    ├── memory/                Memory kinds, records, store protocol
+    ├── tokens/                Budgets, charges, ledger
+    ├── workflow/              Specs, run state, executor/store protocols
+    ├── routing/               Task classes, model profiles, router
+    ├── plugins/               Manifest schema, capability set, lifecycle
+    ├── skills/                Skill manifest, lifecycle, effectiveness stats
+    ├── knowledge/             Domains, documents, chunks, index protocol
+    ├── metrics/               Instruments, canonical names, registry
+    ├── verification/          Claims, evidence, verifier registry
+    └── quality/               Severities, criteria, gates, gate registry
+```
+
+## Conventions inside `jeevs/`
+
+- **One package per subsystem**, named exactly as in
+  `jeevs.SUBSYSTEM_BOOT_ORDER`. Each package contains its implementation
+  module(s) plus an `__init__.py` that re-exports the public contract and
+  points to the subsystem's document. Import the package, not the internals:
+  `from jeevs.tokens import TokenLedger`, never `from jeevs.tokens.engine
+  import ...` in external code.
+- **Contracts are `Protocol`s, data is frozen `dataclass`es** (or pydantic
+  models where external input is parsed: configuration, plugin and skill
+  manifests). Anything crossing a subsystem boundary is typed.
+- **Docstrings carry architecture.** Each module's docstring states the
+  design rules the code enforces; the matching document under
+  `docs/subsystems/` explains the why at greater length. Code and doc must
+  agree — a divergence is a bug in one of them.
+
+## Directories that appear at runtime (never committed)
+
+| Path | Created by | Contents |
+|---|---|---|
+| `.jeevs/memory/` | kernel boot | memory store files (SQLite in Phase 3) |
+| `.jeevs/events/` | kernel boot | persisted event log for audit/replay |
+| `.jeevs/metrics/` | kernel boot | flushed metric snapshots |
+| `.jeevs/logs/` | kernel boot | verification evidence artifacts, run logs |
+
+All are under `.jeevs/` (configurable via `kernel.state_dir`) and git-ignored.
+Runtime state in version control is a deployment error.
+
+## Directories reserved for later phases
+
+These are *not* created in Phase 1 — empty directories are placeholders, and
+this repository does not carry placeholders. They come into existence with
+their first real content:
+
+| Path | Phase | Purpose |
+|---|---|---|
+| `jeevs/agents/` | 2 | Prime and specialist agent implementations (as `StepExecutor`s over OS contracts) |
+| `plugins/` | 3 | Installed plugin directories (`<id>/plugin.yaml` + package), discovered per `extensions.plugin_dirs` |
+| `skills/` | 3 | Installed skill directories (`<id>/skill.yaml` + `instructions.md`), discovered per `extensions.skill_dirs` |
+| `knowledge/` | 3 | Curated reference material, domain-organized, indexed per `knowledge.knowledge_dirs` |
+| `tests/` | with first backend | Test suite (pytest; configured in pyproject.toml). Phase 1 contracts are exercised by design-time checks; persistent implementations arrive with tests |
+| `jeevs/api/` | 3 | FastAPI control plane exposing health, runs, escalations (the `api` extra in pyproject.toml) |
+
+## Rules for adding anything new
+
+1. A new *subsystem* is an architecture change: it needs an entry in
+   `SUBSYSTEM_BOOT_ORDER`, a package, a document under `docs/subsystems/`,
+   and a row in this file — in the same change.
+2. A new *capability kind* for plugins extends the closed `Capability` set in
+   `jeevs/plugins/system.py` and its documentation — also an architecture
+   change.
+3. New *behavior within* a subsystem (a verifier, a gate, a policy, a context
+   source) is ordinary development: implement the subsystem's protocol,
+   register it, done. This asymmetry is deliberate — the OS surface is
+   stable, the space inside it is open.

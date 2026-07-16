@@ -1,0 +1,80 @@
+# Jeevs Software
+
+**An AI Software Engineering Operating System.**
+
+Jeevs is a permanent engineering platform: an operating system whose job is to
+take software engineering work — websites, mobile apps (Android and Flutter),
+Python/FastAPI backends, AI systems, automation — from request to verified,
+production-grade delivery. The user interacts with one interface, **Prime, the
+Executive Engineering Director**, who will coordinate a team of specialist
+agents. Prime and the specialists are **Phase 2**; this repository currently
+contains **Phase 1: the operating system itself** — the kernel, the sixteen
+subsystems every future agent must operate through, and the governance model
+that keeps the whole machine accountable.
+
+## Why an operating system, not a script
+
+Agents come and go; the platform is permanent. Everything durable about an
+engineering organization — its authority rules, its memory, its budgets, its
+quality bar, its methods — lives in the OS, not in any individual worker.
+Phase 1 therefore fixes the contracts: an agent added in Phase 2 gets its
+context from the context engine, spends from the token ledger, acts through
+governed hooks, delivers through quality gates, and leaves its experience in
+memory. No agent defines its own rules.
+
+## The subsystems
+
+| Subsystem | Package | One-line purpose |
+|---|---|---|
+| Kernel | `jeevs.kernel` | Boot lifecycle, subsystem registry, health |
+| Configuration | `jeevs.config` | Layered, typed, fail-fast configuration |
+| Event system | `jeevs.events` | Async bus announcing every state change |
+| Hook system | `jeevs.hooks` | Interception around every privileged action |
+| Governance | `jeevs.governance` | Allow / deny / escalate policy engine |
+| Context engine | `jeevs.context` | Assembles what each model call sees |
+| Memory engine | `jeevs.memory` | Episodic / semantic / procedural memory |
+| Token engine | `jeevs.tokens` | Budgets, spend ledger, compaction triggers |
+| Workflow engine | `jeevs.workflow` | Typed, resumable multi-step execution |
+| Model routing | `jeevs.routing` | Task class → model with fallback chains |
+| Plugin system | `jeevs.plugins` | Manifest-gated capability extensions |
+| Skill system | `jeevs.skills` | Versioned, reusable procedures |
+| Knowledge system | `jeevs.knowledge` | Curated engineering reference index |
+| Metrics system | `jeevs.metrics` | Counters, gauges, histograms |
+| Verification | `jeevs.verification` | Evidence-based claim checking |
+| Quality system | `jeevs.quality` | Gates that block substandard output |
+
+## Documentation
+
+Start with [`docs/architecture/overview.md`](docs/architecture/overview.md)
+for how the pieces fit, then:
+
+- [`docs/architecture/repository-structure.md`](docs/architecture/repository-structure.md) — what lives where and why
+- [`docs/architecture/runtime.md`](docs/architecture/runtime.md) — kernel, boot order, request flow
+- [`docs/architecture/governance.md`](docs/architecture/governance.md) — authority model and Prime's role
+- [`docs/subsystems/`](docs/subsystems/) — one production document per subsystem
+
+## Installation
+
+Requires Python 3.11+.
+
+```bash
+pip install -e ".[dev]"        # library + dev tooling
+pip install -e ".[api,dev]"    # + the FastAPI control plane (later phase)
+```
+
+Configuration lives in [`jeevs.config.yaml`](jeevs.config.yaml); every key is
+documented there and validated at boot. Runtime state is written under
+`.jeevs/` (git-ignored).
+
+## Phase roadmap
+
+1. **Phase 1 (this repository)** — operating system architecture: kernel,
+   subsystem contracts, reference implementations, governance model, full
+   documentation.
+2. **Phase 2** — Prime and the specialist agent team, built *on* these
+   contracts: agents as `StepExecutor`s, Prime as the governance escalation
+   surface and workflow author.
+3. **Phase 3+** — persistence backends (SQLite reference implementations of
+   the store protocols), the FastAPI control plane, first-party plugins and
+   skills for the target stacks (web, Android, Flutter, FastAPI, AI
+   integration).

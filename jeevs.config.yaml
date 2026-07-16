@@ -1,0 +1,66 @@
+# Jeevs OS — installation configuration.
+#
+# This file is layer 2 of the configuration system (schema defaults < this
+# file < JEEVS_* environment overrides). Every key is validated against
+# jeevs/config/schema.py at boot; unknown keys fail the boot. Values shown
+# equal the schema defaults — this file is the reviewed, committed record of
+# this installation's posture, so keep it explicit rather than empty.
+#
+# Environment override form: JEEVS_<SECTION>__<FIELD>, e.g.
+#   JEEVS_TOKENS__SESSION_BUDGET=500000
+
+kernel:
+  instance_name: jeevs
+  state_dir: .jeevs          # all mutable runtime state; git-ignored
+  log_level: INFO
+
+governance:
+  # Actions at or above this risk level pause and escalate to the operator:
+  # low | medium | high | critical. "high" means pushes, deploys, and
+  # anything outward-facing require explicit approval.
+  escalation_threshold: high
+  workspace_root: .
+  audit_all_decisions: true
+
+tokens:
+  session_budget: 2000000
+  task_budget: 400000
+  warn_fraction: 0.75              # emits tokens.budget.threshold
+  compaction_trigger_fraction: 0.85
+
+context:
+  max_context_tokens: 160000
+  reserved_output_tokens: 16000
+  min_relevance: 0.35
+
+memory:
+  episodic_retention_days: 90
+  semantic_review_after_writes: 50
+  store_backend: sqlite
+
+routing:
+  default_model: claude-sonnet-5
+  allow_fallback: true
+  max_fallback_depth: 2
+
+workflow:
+  max_concurrent_steps: 4
+  step_timeout_seconds: 1800
+  max_step_retries: 2
+
+extensions:
+  plugin_dirs: [plugins]
+  skill_dirs: [skills]
+  trusted_plugins: []              # plugins not listed here load disabled
+
+knowledge:
+  knowledge_dirs: [knowledge]
+  chunk_target_tokens: 700
+
+metrics:
+  enabled: true
+  flush_interval_seconds: 30
+
+quality:
+  blocking_severity: error         # "warning" for a stricter posture
+  require_verification_evidence: true
