@@ -47,12 +47,20 @@ Jeevs-AI/
     │                          directive state machine, advisor seam, decision/
     │                          planning/orchestration engines, coordinators,
     │                          escalation, conduct rules, reporting
-    └── organization/          The Engineering Organization (Phase 2.5):
-                               validated blueprint data (catalog/ — 6 divisions,
-                               35 specialists), registry with executable
-                               self-review, Prime binding (dispatchers,
-                               implementation seam), directory renderer.
-                               Data consumed by Prime, not a kernel subsystem.
+    ├── organization/          The Engineering Organization (Phase 2.5):
+    │                          validated blueprint data (catalog/ — 6 divisions,
+    │                          35 specialists), registry with executable
+    │                          self-review, Prime binding (dispatchers,
+    │                          implementation seam), directory renderer.
+    │                          Data consumed by Prime, not a kernel subsystem.
+    ├── agents/                Specialist implementations (Phase 3B): the 15
+    │                          capability interfaces, the cognition seam, the
+    │                          shared SpecialistExecutor lifecycle, 35
+    │                          procedures (procedures/), assembly factory
+    └── intelligence/          Engineering Intelligence (Phase 3C): versioned
+                               observations, collector, analytics engine,
+                               dashboard renderer, approval-gated improvement
+                               pipeline. Observes public seams; never controls.
 
 skills/                        The engineering skill library (Phase 3A):
                                38 skill packages, each `<id>/skill.yaml`
@@ -113,9 +121,8 @@ their first real content:
 
 | Path | Phase | Purpose |
 |---|---|---|
-| `jeevs/agents/` | 3B | Specialist agent implementations (as `StepExecutor`s registered with Prime's `SpecialistRegistry`) |
-| `plugins/` | 3 | Installed plugin directories (`<id>/plugin.yaml` + package), discovered per `extensions.plugin_dirs` |
-| `jeevs/api/` | 3 | FastAPI control plane exposing health, runs, escalations (the `api` extra in pyproject.toml) |
+| `plugins/` | 4 | Installed directory plugins (`<id>/plugin.yaml` + package), discovered per `extensions.plugin_dirs` — third-party extensions; the first-party capability plugins are hosted by the runtime in code |
+| `jeevs/api/` | 4 | FastAPI control plane exposing health, runs, escalations, dashboards (the `api` extra in pyproject.toml) |
 
 ## Rules for adding anything new
 

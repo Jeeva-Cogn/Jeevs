@@ -95,8 +95,18 @@ documented there and validated at boot. Runtime state is written under
    Phase 1 skill contract, with a validating registry
    (`jeevs.skills.library`), dependency-ordered composition, compatibility
    intersection, and full organization coverage.
-5. **Phase 3B+** — specialist implementations behind the organization's
-   `ImplementationRegistry` seam (each receiving its spec and its skill
-   composition), the planned plugin set from the plugin matrix, the
-   model-backed advisor, persistence backends (SQLite implementations of
-   the store protocols), and the FastAPI control plane.
+5. **Phase 3B — complete** — specialist implementations (`jeevs/agents/`,
+   [`docs/architecture/specialist-implementations.md`](docs/architecture/specialist-implementations.md)):
+   all 35 specialists as production `StepExecutor`s on one shared,
+   budget-metered, evidence-enforcing lifecycle, with capabilities and
+   cognition injected behind interfaces.
+6. **Phase 3C — complete** — the plugin runtime and engineering
+   intelligence
+   ([`docs/architecture/intelligence-and-plugins.md`](docs/architecture/intelligence-and-plugins.md)):
+   governed, health-tracked capability dispatch with real local providers;
+   versioned resource observations, the analytics engine, dashboards, and
+   the approval-gated improvement pipeline.
+7. **Phase 4+** — the model-backed cognition/advisor providers (behind the
+   existing seams), cloud provider bindings as environments arrive,
+   persistence backends (SQLite implementations of the store protocols),
+   and the FastAPI control plane.
