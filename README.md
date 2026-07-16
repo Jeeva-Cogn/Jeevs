@@ -83,8 +83,14 @@ documented there and validated at boot. Runtime state is written under
    the directive pipeline (assess → plan → approve → execute → verify →
    report), structural conduct enforcement, escalation to the operator, and
    the specialist seam — with the test suite in `tests/`.
-3. **Phase 3+** — the specialist agent team (`StepExecutor`s registered with
-   Prime), the model-backed advisor, persistence backends (SQLite
-   implementations of the store protocols), the FastAPI control plane, and
-   first-party plugins and skills for the target stacks (web, Android,
-   Flutter, FastAPI, AI integration).
+3. **Phase 2.5 — complete** — the Engineering Organization
+   (`jeevs/organization/`,
+   [`docs/architecture/organization.md`](docs/architecture/organization.md)):
+   6 divisions, 14 departments, 35 single-responsibility specialists with a
+   validated registry, deterministic step routing, two-level dormancy, and
+   spec-driven budgets — bound to Prime through its existing registry.
+4. **Phase 3+** — specialist implementations behind the organization's
+   `ImplementationRegistry` seam, the planned plugin and skill sets from the
+   plugin/skill matrices, the model-backed advisor, persistence backends
+   (SQLite implementations of the store protocols), and the FastAPI control
+   plane.

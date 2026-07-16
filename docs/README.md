@@ -21,6 +21,11 @@ Start with the architecture, then descend into subsystems as needed:
 4. [`architecture/governance.md`](architecture/governance.md) — the chain of
    authority, the risk model, decision semantics, enforcement via hooks, and
    Prime's role in Phase 2.
+5. [`architecture/organization.md`](architecture/organization.md) — the
+   engineering organization (Phase 2.5): divisions, departments, specialist
+   routing, dormancy, and the Prime binding; the full per-specialist
+   reference is the generated
+   [`architecture/organization-directory.md`](architecture/organization-directory.md).
 
 ## Subsystem documents
 

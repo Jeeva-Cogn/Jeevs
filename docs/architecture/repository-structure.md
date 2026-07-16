@@ -43,15 +43,28 @@ Jeevs-AI/
     ├── metrics/               Instruments, canonical names, registry
     ├── verification/          Claims, evidence, verifier registry
     ├── quality/               Severities, criteria, gates, gate registry
-    └── prime/                 The Executive Engineering Director (Phase 2):
-                               directive state machine, advisor seam, decision/
-                               planning/orchestration engines, coordinators,
-                               escalation, conduct rules, reporting
+    ├── prime/                 The Executive Engineering Director (Phase 2):
+    │                          directive state machine, advisor seam, decision/
+    │                          planning/orchestration engines, coordinators,
+    │                          escalation, conduct rules, reporting
+    └── organization/          The Engineering Organization (Phase 2.5):
+                               validated blueprint data (catalog/ — 6 divisions,
+                               35 specialists), registry with executable
+                               self-review, Prime binding (dispatchers,
+                               implementation seam), directory renderer.
+                               Data consumed by Prime, not a kernel subsystem.
 
 tests/                         Unit and integration tests (pytest; asyncio
                                mode auto). tests/prime/ exercises the full
-                               directive pipeline with stub specialists.
+                               directive pipeline with stub specialists;
+                               tests/organization/ proves registry integrity
+                               and the Prime binding end to end.
 ```
+
+Generated files (committed with their regeneration command, per REPO-4):
+`docs/architecture/organization-directory.md` is rendered from the
+organization catalog by `python -m jeevs.organization.directory`; a test
+fails if it drifts from the source.
 
 ## Conventions inside `jeevs/`
 
