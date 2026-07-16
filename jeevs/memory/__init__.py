@@ -13,9 +13,11 @@ from jeevs.memory.engine import (
     MemoryRecord,
     MemoryStore,
 )
+from jeevs.memory.stores import InMemoryMemoryStore
 
 __all__ = [
     "ConsolidationReport",
+    "InMemoryMemoryStore",
     "MemoryKind",
     "MemoryQuery",
     "MemoryRecord",

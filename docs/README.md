@@ -45,6 +45,7 @@ interactions, design rules, and its phase roadmap.
 | 13 | [`subsystems/workflow-engine.md`](subsystems/workflow-engine.md) | `jeevs.workflow` |
 | 14 | [`subsystems/verification-system.md`](subsystems/verification-system.md) | `jeevs.verification` |
 | 15 | [`subsystems/quality-system.md`](subsystems/quality-system.md) | `jeevs.quality` |
+| 16 | [`subsystems/prime.md`](subsystems/prime.md) | `jeevs.prime` |
 
 The kernel itself (boot position 0, in effect) is documented in
 [`architecture/runtime.md`](architecture/runtime.md).

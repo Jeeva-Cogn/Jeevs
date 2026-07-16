@@ -11,15 +11,16 @@ through. Implementation: `jeevs/governance/` (decisions) and `jeevs/hooks/`
 
 ```
 User (owner)
-  └─ Prime — Executive Engineering Director        [Phase 2]
+  └─ Prime — Executive Engineering Director        [implemented: jeevs/prime]
        · the only interface the user talks to
        · authors workflows, receives escalations, reports outcomes
        · has NO special runtime powers: Prime's actions pass the same
-         hooks and policies as any other component
+         hooks and policies as any other component — and PrimeConductPolicy
+         additionally DENIES Prime itself every implementation verb
   └─ Jeevs OS — this repository
        · PolicyEngine renders allow / deny / escalate for every action
        · hook chain enforces the verdict; pre-action points fail closed
-  └─ Specialist agents                              [Phase 2]
+  └─ Specialist agents                              [Phase 3]
        · workloads (StepExecutors), never authorities
 ```
 
@@ -109,12 +110,20 @@ is a candidate for a reviewed, committed policy that allows it — moving trust
 from repeated human clicks into explicit configuration, where it is diffable
 and revocable.
 
-## What Phase 2 adds — and what it may not
+## What Phase 2 added — and what Phase 3 may not change
 
-Phase 2 implements Prime and the specialists on top of this model. The
-contract they inherit, verbatim from Phase 1:
+Phase 2 implemented Prime on this model (see
+[`../subsystems/prime.md`](../subsystems/prime.md)): escalations park
+directives in `AWAITING_APPROVAL`/`ESCALATED` and resume on the operator's
+resolution; Prime cannot resolve its own escalations
+(`SelfResolutionError`); and the conduct policy plus a fail-closed
+`PRE_TOOL_USE` guard bar Prime from every implementation verb.
 
-- Agents act only as `StepExecutor`s inside governed workflow steps.
+Phase 3 adds the specialists. The contract they inherit, verbatim:
+
+- Agents act only as `StepExecutor`s inside governed workflow steps,
+  registered with Prime's `SpecialistRegistry` and dormant unless a plan
+  needs them.
 - Agent identity rides in `ActionRequest.actor`, so policies can be
   actor-aware (e.g. a junior-tier agent's `HIGH` actions always escalate).
 - No agent-to-agent channel bypasses the OS: coordination happens through

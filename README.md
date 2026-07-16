@@ -42,6 +42,7 @@ memory. No agent defines its own rules.
 | Metrics system | `jeevs.metrics` | Counters, gauges, histograms |
 | Verification | `jeevs.verification` | Evidence-based claim checking |
 | Quality system | `jeevs.quality` | Gates that block substandard output |
+| Prime | `jeevs.prime` | The Executive Engineering Director: plans, delegates, verifies, decides, coordinates, reports — never implements |
 
 ## Documentation
 
@@ -73,13 +74,17 @@ documented there and validated at boot. Runtime state is written under
 
 ## Phase roadmap
 
-1. **Phase 1 (this repository)** — operating system architecture: kernel,
-   subsystem contracts, reference implementations, governance model, full
-   documentation.
-2. **Phase 2** — Prime and the specialist agent team, built *on* these
-   contracts: agents as `StepExecutor`s, Prime as the governance escalation
-   surface and workflow author.
-3. **Phase 3+** — persistence backends (SQLite reference implementations of
-   the store protocols), the FastAPI control plane, first-party plugins and
-   skills for the target stacks (web, Android, Flutter, FastAPI, AI
-   integration).
+1. **Phase 1 — complete** — operating system architecture: kernel, subsystem
+   contracts, reference implementations, governance model, full
+   documentation, and the engineering DNA / standards library under
+   `knowledge/`.
+2. **Phase 2 — complete** — Prime, the Executive Engineering Director
+   (`jeevs/prime/`, [`docs/subsystems/prime.md`](docs/subsystems/prime.md)):
+   the directive pipeline (assess → plan → approve → execute → verify →
+   report), structural conduct enforcement, escalation to the operator, and
+   the specialist seam — with the test suite in `tests/`.
+3. **Phase 3+** — the specialist agent team (`StepExecutor`s registered with
+   Prime), the model-backed advisor, persistence backends (SQLite
+   implementations of the store protocols), the FastAPI control plane, and
+   first-party plugins and skills for the target stacks (web, Android,
+   Flutter, FastAPI, AI integration).

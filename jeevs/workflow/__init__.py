@@ -16,14 +16,17 @@ from jeevs.workflow.engine import (
     WorkflowRun,
     WorkflowSpec,
 )
+from jeevs.workflow.stores import InMemoryRunStore, UnknownRunError
 
 __all__ = [
+    "InMemoryRunStore",
     "RunStatus",
     "RunStore",
     "StepExecutor",
     "StepSpec",
     "StepState",
     "StepStatus",
+    "UnknownRunError",
     "WorkflowRun",
     "WorkflowSpec",
 ]

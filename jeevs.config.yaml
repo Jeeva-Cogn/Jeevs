@@ -64,3 +64,10 @@ metrics:
 quality:
   blocking_severity: error         # "warning" for a stricter posture
   require_verification_evidence: true
+
+prime:
+  auto_approve_token_ceiling: 200000  # bigger plans need operator approval
+  default_step_context_tokens: 24000
+  default_step_output_tokens: 8000
+  estimate_safety_factor: 1.25
+  max_active_directives: 4

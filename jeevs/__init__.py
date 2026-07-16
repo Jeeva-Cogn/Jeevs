@@ -25,6 +25,8 @@ Subsystem map (import paths are stable public API):
 - ``jeevs.metrics``      — counters, gauges, histograms; canonical names.
 - ``jeevs.verification`` — evidence-based claim checking.
 - ``jeevs.quality``      — quality gates that block substandard output.
+- ``jeevs.prime``        — the Executive Engineering Director: plans,
+  delegates, verifies, decides, coordinates, reports. Never implements.
 """
 
 __version__ = "0.1.0"
@@ -47,4 +49,5 @@ SUBSYSTEM_BOOT_ORDER: tuple[str, ...] = (
     "workflow",
     "verification",
     "quality",
+    "prime",
 )

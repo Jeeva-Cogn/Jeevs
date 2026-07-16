@@ -42,7 +42,15 @@ Jeevs-AI/
     ├── knowledge/             Domains, documents, chunks, index protocol
     ├── metrics/               Instruments, canonical names, registry
     ├── verification/          Claims, evidence, verifier registry
-    └── quality/               Severities, criteria, gates, gate registry
+    ├── quality/               Severities, criteria, gates, gate registry
+    └── prime/                 The Executive Engineering Director (Phase 2):
+                               directive state machine, advisor seam, decision/
+                               planning/orchestration engines, coordinators,
+                               escalation, conduct rules, reporting
+
+tests/                         Unit and integration tests (pytest; asyncio
+                               mode auto). tests/prime/ exercises the full
+                               directive pipeline with stub specialists.
 ```
 
 ## Conventions inside `jeevs/`
@@ -81,10 +89,9 @@ their first real content:
 
 | Path | Phase | Purpose |
 |---|---|---|
-| `jeevs/agents/` | 2 | Prime and specialist agent implementations (as `StepExecutor`s over OS contracts) |
+| `jeevs/agents/` | 3 | Specialist agent implementations (as `StepExecutor`s registered with Prime's `SpecialistRegistry`) |
 | `plugins/` | 3 | Installed plugin directories (`<id>/plugin.yaml` + package), discovered per `extensions.plugin_dirs` |
 | `skills/` | 3 | Installed skill directories (`<id>/skill.yaml` + `instructions.md`), discovered per `extensions.skill_dirs` |
-| `tests/` | with first backend | Test suite (pytest; configured in pyproject.toml). Phase 1 contracts are exercised by design-time checks; persistent implementations arrive with tests |
 | `jeevs/api/` | 3 | FastAPI control plane exposing health, runs, escalations (the `api` extra in pyproject.toml) |
 
 ## Rules for adding anything new

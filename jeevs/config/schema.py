@@ -109,6 +109,23 @@ class QualityConfig(_Section):
     require_verification_evidence: bool = True
 
 
+class PrimeConfig(_Section):
+    """Prime — objective intake, planning estimates, and approval ceilings."""
+
+    # Plans whose safety-adjusted token estimate exceeds this ceiling require
+    # operator approval before execution, regardless of risk.
+    auto_approve_token_ceiling: int = 200_000
+    # Estimation defaults applied when a work item does not declare its own.
+    default_step_context_tokens: int = 24_000
+    default_step_output_tokens: int = 8_000
+    # Multiplier applied to raw plan estimates before budgets are opened —
+    # estimates are optimistic; budgets must not be.
+    estimate_safety_factor: float = 1.25
+    # Directives Prime will run concurrently; further submissions are refused
+    # (not queued) so backpressure is visible to the operator.
+    max_active_directives: int = 4
+
+
 class JeevsConfig(BaseModel):
     """Root configuration object handed to the kernel at boot."""
 
@@ -125,3 +142,4 @@ class JeevsConfig(BaseModel):
     knowledge: KnowledgeConfig = Field(default_factory=KnowledgeConfig)
     metrics: MetricsConfig = Field(default_factory=MetricsConfig)
     quality: QualityConfig = Field(default_factory=QualityConfig)
+    prime: PrimeConfig = Field(default_factory=PrimeConfig)

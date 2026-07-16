@@ -29,6 +29,7 @@ class EventCategory(StrEnum):
     KNOWLEDGE = "knowledge"      # memory writes, knowledge index updates
     QUALITY = "quality"          # gate results, verification outcomes
     EXTENSION = "extension"      # plugin/skill load, unload, failure
+    DIRECTIVE = "directive"      # Prime: objective intake through final report
 
 
 @dataclass(frozen=True, slots=True)
@@ -99,3 +100,15 @@ class CoreEvents:
     # Model routing
     MODEL_SELECTED = "routing.model.selected"
     MODEL_FALLBACK = "routing.model.fallback"
+
+    # Prime (Executive Engineering Director)
+    DIRECTIVE_RECEIVED = "prime.directive.received"
+    DIRECTIVE_PHASE_CHANGED = "prime.directive.phase_changed"
+    DIRECTIVE_COMPLETED = "prime.directive.completed"
+    DIRECTIVE_FAILED = "prime.directive.failed"
+    PLAN_CREATED = "prime.plan.created"
+    ESCALATION_RAISED = "prime.escalation.raised"
+    ESCALATION_RESOLVED = "prime.escalation.resolved"
+    SPECIALIST_ACTIVATED = "prime.specialist.activated"
+    SPECIALIST_DEACTIVATED = "prime.specialist.deactivated"
+    REPORT_ISSUED = "prime.report.issued"
