@@ -53,6 +53,11 @@ for how the pieces fit, then:
 - [`docs/architecture/governance.md`](docs/architecture/governance.md) — authority model and Prime's role
 - [`docs/subsystems/`](docs/subsystems/) — one production document per subsystem
 
+The engineering identity of the platform — its DNA, constitution,
+philosophies, decision framework, and the fifteen standards rulebooks —
+lives in [`knowledge/`](knowledge/README.md), where the knowledge system
+indexes it as the highest-authority context for every future task.
+
 ## Installation
 
 Requires Python 3.11+.

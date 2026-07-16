@@ -88,6 +88,10 @@ metrics (`stats` feeds per-domain coverage gauges) · events
 ## Phase roadmap
 
 Phase 1: domains, document/chunk/query contracts, index protocol, curation
-rules. Phase 3: the FTS index implementation, the `knowledge/` tree with the
-first curated set for the eight domains, staleness reporting (documents
+rules — plus the first curated content: the `knowledge/` tree now holds the
+engineering DNA and standards library (`knowledge/README.md` documents its
+layout, the YAML frontmatter convention the indexer parses, and the
+authority levels: 1.0 for `dna/`, 0.9 for `standards/`). Phase 3: the FTS
+index implementation that makes this tree retrievable, expansion of the
+curated set across the eight domains, staleness reporting (documents
 untouched while their domain's gate failures rise).

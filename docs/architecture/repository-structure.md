@@ -19,6 +19,12 @@ Jeevs-AI/
 │   │   └── governance.md      Authority model, risk levels, Prime's role
 │   └── subsystems/            One production document per subsystem (14)
 │
+├── knowledge/                 Curated knowledge tree (see knowledge/README.md)
+│   ├── README.md              Layout, frontmatter convention, authority levels
+│   ├── dna/                   Identity layer: engineering DNA, constitution,
+│   │                          coding & architecture philosophy, decision framework
+│   └── standards/             15 rulebooks with stable rule ids (REPO-n, PY-n, …)
+│
 └── jeevs/                     The operating system (Python package)
     ├── __init__.py            Package doc, version, canonical boot order
     ├── kernel/                Boot lifecycle, subsystem registry, health
@@ -78,7 +84,6 @@ their first real content:
 | `jeevs/agents/` | 2 | Prime and specialist agent implementations (as `StepExecutor`s over OS contracts) |
 | `plugins/` | 3 | Installed plugin directories (`<id>/plugin.yaml` + package), discovered per `extensions.plugin_dirs` |
 | `skills/` | 3 | Installed skill directories (`<id>/skill.yaml` + `instructions.md`), discovered per `extensions.skill_dirs` |
-| `knowledge/` | 3 | Curated reference material, domain-organized, indexed per `knowledge.knowledge_dirs` |
 | `tests/` | with first backend | Test suite (pytest; configured in pyproject.toml). Phase 1 contracts are exercised by design-time checks; persistent implementations arrive with tests |
 | `jeevs/api/` | 3 | FastAPI control plane exposing health, runs, escalations (the `api` extra in pyproject.toml) |
 
