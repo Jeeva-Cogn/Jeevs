@@ -1,0 +1,14 @@
+id: android-release-config
+name: Android Release Configuration
+version: 1.0.0
+description: 'Engineer the Android side: Gradle, flavors, signing outside the repo, R8, permissions,
+  store tracks. Use when setting up or changing Android build/release configuration.'
+domain: android
+task_class: code_generation
+inputs:
+- name: target_matrix
+  description: minSdk/targetSdk decisions and device expectations
+  required: true
+produces: reproducible signed release configuration with a captured build
+gate: mobile-build
+instructions_file: instructions.md

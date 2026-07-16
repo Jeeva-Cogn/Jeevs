@@ -26,6 +26,11 @@ Start with the architecture, then descend into subsystems as needed:
    routing, dormancy, and the Prime binding; the full per-specialist
    reference is the generated
    [`architecture/organization-directory.md`](architecture/organization-directory.md).
+6. [`architecture/skill-library.md`](architecture/skill-library.md) — the
+   engineering skill library (Phase 3A): package anatomy, the registry,
+   safe composition, and the organization bridge; the generated
+   [`architecture/skill-dependency-graph.md`](architecture/skill-dependency-graph.md)
+   shows the dependency edges.
 
 ## Subsystem documents
 

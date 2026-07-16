@@ -1,0 +1,15 @@
+id: fastapi-service-scaffold
+name: FastAPI Service Scaffold
+version: 1.0.0
+description: 'Stand up or extend a FastAPI service to the house shape: app factory, routers
+  by resource, typed settings, uniform errors, health/ready probes. Use when creating a service
+  or adding a resource module.'
+domain: fastapi
+task_class: code_generation
+inputs:
+- name: api_contract
+  description: the settled OpenAPI contract to implement
+  required: true
+produces: a running FastAPI service or module matching the contract, with HTTP-surface tests
+gate: api-endpoint
+instructions_file: instructions.md

@@ -1,0 +1,14 @@
+id: test-suite-design
+name: Test Suite Design
+version: 1.0.0
+description: 'Design suites people believe: the ladder weighted by risk, minimal fixtures,
+  determinism, the E2E journey set. Use when creating a suite or when one turns slow or flaky.'
+domain: software-engineering
+task_class: deep_reasoning
+inputs:
+- name: risk_profile
+  description: what the code under test can break and how badly
+  required: true
+produces: a suite structure with fixtures and green, twice-run (determinism) evidence
+gate: code-change
+instructions_file: instructions.md

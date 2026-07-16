@@ -1,0 +1,15 @@
+id: riverpod-state-architecture
+name: Riverpod State Architecture
+version: 1.0.0
+description: Design the Riverpod provider graph and repository seams per the Flutter standards,
+  with the four async UI states designed in. Use when starting a Flutter app or restructuring
+  its state.
+domain: flutter
+task_class: code_generation
+inputs:
+- name: screen_inventory
+  description: screens and the data each consumes
+  required: true
+produces: a provider graph and data layer with widget tests per async state
+gate: mobile-build
+instructions_file: instructions.md

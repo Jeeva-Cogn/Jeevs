@@ -89,8 +89,14 @@ documented there and validated at boot. Runtime state is written under
    6 divisions, 14 departments, 35 single-responsibility specialists with a
    validated registry, deterministic step routing, two-level dormancy, and
    spec-driven budgets — bound to Prime through its existing registry.
-4. **Phase 3+** — specialist implementations behind the organization's
-   `ImplementationRegistry` seam, the planned plugin and skill sets from the
-   plugin/skill matrices, the model-backed advisor, persistence backends
-   (SQLite implementations of the store protocols), and the FastAPI control
-   plane.
+4. **Phase 3A — complete** — the engineering skill library (`skills/`,
+   [`docs/architecture/skill-library.md`](docs/architecture/skill-library.md)):
+   38 versioned, technology-specific skill packages on the unmodified
+   Phase 1 skill contract, with a validating registry
+   (`jeevs.skills.library`), dependency-ordered composition, compatibility
+   intersection, and full organization coverage.
+5. **Phase 3B+** — specialist implementations behind the organization's
+   `ImplementationRegistry` seam (each receiving its spec and its skill
+   composition), the planned plugin set from the plugin matrix, the
+   model-backed advisor, persistence backends (SQLite implementations of
+   the store protocols), and the FastAPI control plane.

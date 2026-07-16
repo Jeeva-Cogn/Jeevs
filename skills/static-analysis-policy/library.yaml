@@ -1,0 +1,12 @@
+technologies:
+- ruff
+- mypy
+- dart-analyzer
+requires: []
+prerequisites: []
+compatibility:
+  ruff: '>=0.4'
+  mypy: '>=1.8'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

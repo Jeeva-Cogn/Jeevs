@@ -1,0 +1,12 @@
+technologies:
+- flutter
+- riverpod
+- dart
+requires: []
+prerequisites: []
+compatibility:
+  flutter: '>=3.19'
+  riverpod: '>=2.0'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

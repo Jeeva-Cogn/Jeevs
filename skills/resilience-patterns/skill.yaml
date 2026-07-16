@@ -1,0 +1,14 @@
+id: resilience-patterns
+name: Resilience Patterns
+version: 1.0.0
+description: 'Design failure behavior: timeouts everywhere, bounded idempotent retries, backpressure,
+  graceful degradation — verified by inducing the failure. Use on every external dependency.'
+domain: production
+task_class: code_generation
+inputs:
+- name: dependency_graph
+  description: what calls what, and what happens today when it fails
+  required: true
+produces: resilience implementations with induced-failure test evidence
+gate: code-change
+instructions_file: instructions.md

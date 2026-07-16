@@ -1,0 +1,17 @@
+id: retrieval-pipeline
+name: Retrieval Pipeline
+version: 1.0.0
+description: 'Build measured RAG: structure-aware chunking with provenance, indexing, retrieval
+  quality against a labeled set. Use when adding or tuning retrieval-backed features.'
+domain: ai-integration
+task_class: code_generation
+inputs:
+- name: corpus
+  description: the documents to index, with their structure
+  required: true
+- name: labeled_queries
+  description: queries with relevance judgments for measurement
+  required: true
+produces: a retrieval pipeline with quality metrics on a labeled query set
+gate: code-change
+instructions_file: instructions.md

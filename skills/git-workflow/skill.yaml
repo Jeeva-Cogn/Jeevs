@@ -1,0 +1,15 @@
+id: git-workflow
+name: Git Workflow
+version: 1.0.0
+description: 'Operate version control to the house standards: branch/commit/PR discipline,
+  immutable shared history, honest messages, conflict resolution by understanding. Use for
+  all VCS operations.'
+domain: software-engineering
+task_class: code_generation
+inputs:
+- name: change_in_flight
+  description: the work being branched, committed, or merged
+  required: true
+produces: clean branches, reviewable commits, and PRs that prime their review
+gate: code-change
+instructions_file: instructions.md

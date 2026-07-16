@@ -1,0 +1,18 @@
+id: access-control-implementation
+name: Access Control Implementation
+version: 1.0.0
+description: 'Enforce what authenticated callers may do: roles, permissions, object-level
+  checks. Use when adding resources, changing the permission model, or fixing authorization
+  gaps.'
+domain: fastapi
+task_class: code_generation
+inputs:
+- name: authenticated_context
+  description: the identity contract produced by authentication
+  required: true
+- name: ownership_rules
+  description: which principals may act on which objects
+  required: true
+produces: an enforced authorization layer with denial-path probe evidence
+gate: api-endpoint
+instructions_file: instructions.md

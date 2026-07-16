@@ -1,0 +1,16 @@
+technologies:
+- alembic
+- postgresql
+- python
+requires:
+- skill: relational-schema-design
+  constraint: '>=1.0'
+prerequisites:
+- a production-shaped copy available for rehearsal
+compatibility:
+  alembic: '>=1.12'
+  postgresql: '>=14'
+  python: '>=3.11'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

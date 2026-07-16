@@ -1,0 +1,17 @@
+id: accessibility-audit
+name: Accessibility Audit
+version: 1.0.0
+description: 'Audit and remediate web accessibility: semantics, keyboard paths, contrast,
+  assistive tech. Use on changed surfaces and before releases of user-facing web UI.'
+domain: web
+task_class: code_review
+inputs:
+- name: changed_surfaces
+  description: the screens/components in scope
+  required: true
+- name: critical_journeys
+  description: the flows that must be operable end to end
+  required: true
+produces: remediated surfaces with scan evidence and keyboard-path notes
+gate: code-change
+instructions_file: instructions.md

@@ -1,0 +1,14 @@
+id: containerization
+name: Containerization
+version: 1.0.0
+description: 'Build minimal, reproducible images: multi-stage builds, runtime config injection,
+  non-root users, compose parity. Use when containerizing a service or fixing image bloat/drift.'
+domain: production
+task_class: code_generation
+inputs:
+- name: runtime_requirements
+  description: what the service needs at run time
+  required: true
+produces: Dockerfiles/compose with a captured clean-checkout build and passing probe
+gate: code-change
+instructions_file: instructions.md

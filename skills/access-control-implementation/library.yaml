@@ -1,0 +1,13 @@
+technologies:
+- python
+- fastapi
+requires:
+- skill: auth-flow-implementation
+  constraint: '>=1.0'
+prerequisites:
+- authentication in place; resource ownership rules stated
+compatibility:
+  python: '>=3.11'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

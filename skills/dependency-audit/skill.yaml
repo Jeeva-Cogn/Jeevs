@@ -1,0 +1,14 @@
+id: dependency-audit
+name: Dependency Audit
+version: 1.0.0
+description: 'Keep the supply chain deliberate: vet additions, scan advisories, check licenses,
+  bound versions. Use on every dependency addition and on advisory alerts.'
+domain: software-engineering
+task_class: code_review
+inputs:
+- name: dependency_change
+  description: the proposed addition/upgrade with its justification
+  required: true
+produces: vetting verdicts and a clean (or fully dispositioned) audit run
+gate: code-change
+instructions_file: instructions.md

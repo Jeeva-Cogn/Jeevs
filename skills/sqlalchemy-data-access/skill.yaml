@@ -1,0 +1,14 @@
+id: sqlalchemy-data-access
+name: SQLAlchemy Data Access
+version: 1.0.0
+description: 'Use SQLAlchemy 2.x correctly: unit-of-work sessions, async engine discipline,
+  no implicit lazy IO, repository seams. Use for any Python data-access layer.'
+domain: python
+task_class: code_generation
+inputs:
+- name: schema
+  description: the settled schema the layer maps
+  required: true
+produces: a data-access layer with explicit transactions and integration tests on a real database
+gate: code-change
+instructions_file: instructions.md

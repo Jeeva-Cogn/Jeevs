@@ -1,0 +1,14 @@
+technologies:
+- postgresql
+- sqlalchemy
+requires:
+- skill: sqlalchemy-data-access
+  constraint: '>=1.0'
+prerequisites:
+- access to a production-shaped dataset for plan analysis
+compatibility:
+  postgresql: '>=14'
+  sqlalchemy: '>=2.0'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

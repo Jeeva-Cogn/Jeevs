@@ -54,17 +54,28 @@ Jeevs-AI/
                                implementation seam), directory renderer.
                                Data consumed by Prime, not a kernel subsystem.
 
+skills/                        The engineering skill library (Phase 3A):
+                               38 skill packages, each `<id>/skill.yaml`
+                               (the Phase 1 manifest) + `library.yaml`
+                               (dependencies, compatibility, lifecycle) +
+                               `instructions.md` (ten canonical sections).
+                               Loaded and validated by jeevs.skills.library.
+
 tests/                         Unit and integration tests (pytest; asyncio
                                mode auto). tests/prime/ exercises the full
                                directive pipeline with stub specialists;
                                tests/organization/ proves registry integrity
-                               and the Prime binding end to end.
+                               and the Prime binding end to end;
+                               tests/skills/ proves library validation and
+                               safe composition.
 ```
 
 Generated files (committed with their regeneration command, per REPO-4):
-`docs/architecture/organization-directory.md` is rendered from the
-organization catalog by `python -m jeevs.organization.directory`; a test
-fails if it drifts from the source.
+`docs/architecture/organization-directory.md` (from the organization
+catalog, `python -m jeevs.organization.directory`) and
+`docs/architecture/skill-dependency-graph.md` (from the skill library,
+`python -m jeevs.skills.library`); tests fail if either drifts from its
+source.
 
 ## Conventions inside `jeevs/`
 
@@ -102,9 +113,8 @@ their first real content:
 
 | Path | Phase | Purpose |
 |---|---|---|
-| `jeevs/agents/` | 3 | Specialist agent implementations (as `StepExecutor`s registered with Prime's `SpecialistRegistry`) |
+| `jeevs/agents/` | 3B | Specialist agent implementations (as `StepExecutor`s registered with Prime's `SpecialistRegistry`) |
 | `plugins/` | 3 | Installed plugin directories (`<id>/plugin.yaml` + package), discovered per `extensions.plugin_dirs` |
-| `skills/` | 3 | Installed skill directories (`<id>/skill.yaml` + `instructions.md`), discovered per `extensions.skill_dirs` |
 | `jeevs/api/` | 3 | FastAPI control plane exposing health, runs, escalations (the `api` extra in pyproject.toml) |
 
 ## Rules for adding anything new

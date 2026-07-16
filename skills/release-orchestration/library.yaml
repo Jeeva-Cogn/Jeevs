@@ -1,0 +1,12 @@
+technologies:
+- semver
+- git
+requires:
+- skill: pipeline-engineering
+  constraint: '>=1.0'
+prerequisites: []
+compatibility:
+  git: '>=2.40'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

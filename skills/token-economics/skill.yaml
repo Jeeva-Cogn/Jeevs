@@ -1,0 +1,14 @@
+id: token-economics
+name: Token Economics
+version: 1.0.0
+description: 'Analyze spend and calibrate budgets: spend-by-model vs task class, estimate
+  bias, threshold tuning, routing-efficiency proposals. Use for cost reviews and budget calibration.'
+domain: ai-integration
+task_class: deep_reasoning
+inputs:
+- name: ledger_data
+  description: spend aggregates and estimates-vs-actuals for the period
+  required: true
+produces: a spend analysis with reproducible ledger numbers and calibrated proposals
+gate: document
+instructions_file: instructions.md

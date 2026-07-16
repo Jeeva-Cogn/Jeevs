@@ -1,0 +1,14 @@
+id: context-engineering
+name: Context Engineering
+version: 1.0.0
+description: 'Analyze and tune what models see: assembly audits, relevance calibration, pruning,
+  compaction design. Use when context grows, quality drifts, or spend rises without benefit.'
+domain: ai-integration
+task_class: deep_reasoning
+inputs:
+- name: assembly_data
+  description: packed/dropped inventories correlated with step outcomes
+  required: true
+produces: tuning recommendations linking each change to observed outcome data
+gate: document
+instructions_file: instructions.md

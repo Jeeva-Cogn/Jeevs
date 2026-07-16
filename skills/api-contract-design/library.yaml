@@ -1,0 +1,12 @@
+technologies:
+- rest
+- openapi
+- http
+requires: []
+prerequisites:
+- settled domain model for the resources in scope
+compatibility:
+  openapi: '>=3.0'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

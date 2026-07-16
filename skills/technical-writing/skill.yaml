@@ -1,0 +1,14 @@
+id: technical-writing
+name: Technical Writing
+version: 1.0.0
+description: 'Write docs a stranger can operate from: four-question READMEs, runbooks, verified
+  examples, front-loaded answers. Use for every written deliverable.'
+domain: software-engineering
+task_class: code_generation
+inputs:
+- name: subject
+  description: the system/change being documented and its audience
+  required: true
+produces: documentation meeting the document gate, with examples that run
+gate: document
+instructions_file: instructions.md

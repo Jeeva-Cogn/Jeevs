@@ -1,0 +1,14 @@
+technologies:
+- python
+- sqlalchemy
+- asyncpg
+requires:
+- skill: relational-schema-design
+  constraint: '>=1.0'
+prerequisites: []
+compatibility:
+  python: '>=3.11'
+  sqlalchemy: '>=2.0'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

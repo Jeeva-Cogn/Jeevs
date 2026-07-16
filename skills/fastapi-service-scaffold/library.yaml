@@ -1,0 +1,21 @@
+technologies:
+- python
+- fastapi
+- pydantic
+- uvicorn
+requires:
+- skill: api-contract-design
+  constraint: '>=1.0'
+- skill: configuration-management
+  constraint: '>=1.0'
+- skill: async-task-discipline
+  constraint: '>=1.0'
+prerequisites:
+- the API contract exists and is validated
+compatibility:
+  python: '>=3.11'
+  fastapi: '>=0.110'
+  pydantic: '>=2.0'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

@@ -1,0 +1,13 @@
+technologies:
+- gradle
+- agp
+- r8
+requires: []
+prerequisites:
+- signing keys provisioned in a secret store, never the repo
+compatibility:
+  gradle: '>=8.0'
+  agp: '>=8.0'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

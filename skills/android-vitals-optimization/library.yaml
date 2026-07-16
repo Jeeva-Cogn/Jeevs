@@ -1,0 +1,9 @@
+technologies:
+- android-sdk
+requires: []
+prerequisites: []
+compatibility:
+  android-sdk: '>=24'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

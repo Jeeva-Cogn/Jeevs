@@ -1,0 +1,14 @@
+id: platform-channel-integration
+name: Platform Channel Integration
+version: 1.0.0
+description: 'Bridge Dart and native code: typed channels, native threading, error propagation.
+  Use when a Flutter app needs a native capability no maintained plugin provides.'
+domain: flutter
+task_class: code_generation
+inputs:
+- name: native_capability
+  description: what the native side must provide, per platform
+  required: true
+produces: typed channel implementations with tests on both sides of the boundary
+gate: mobile-build
+instructions_file: instructions.md

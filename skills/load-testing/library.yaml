@@ -1,0 +1,12 @@
+technologies:
+- locust
+- python
+requires:
+- skill: observability-wiring
+  constraint: '>=1.0'
+prerequisites: []
+compatibility:
+  python: '>=3.11'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

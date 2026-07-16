@@ -1,0 +1,14 @@
+id: api-contract-design
+name: API Contract Design
+version: 1.0.0
+description: Design a versioned REST contract — resources, schemas, pagination, and the error
+  envelope — before any implementation exists. Use when an HTTP surface is created or changed.
+domain: software-engineering
+task_class: deep_reasoning
+inputs:
+- name: domain_model
+  description: the settled entities and relationships the API exposes
+  required: true
+produces: a versioned OpenAPI contract with error schemas and a deprecation plan when breaking
+gate: document
+instructions_file: instructions.md

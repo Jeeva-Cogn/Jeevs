@@ -1,0 +1,10 @@
+technologies:
+- docker
+- oci
+requires: []
+prerequisites: []
+compatibility:
+  docker: '>=24'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

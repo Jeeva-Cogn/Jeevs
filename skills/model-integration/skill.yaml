@@ -1,0 +1,15 @@
+id: model-integration
+name: Model Integration
+version: 1.0.0
+description: 'Integrate LLM providers defensively: clients with timeouts, structured-output
+  enforcement, tool plumbing through governed paths. Use when wiring any model call into a
+  system.'
+domain: ai-integration
+task_class: code_generation
+inputs:
+- name: output_schema
+  description: the structured shape consumers require
+  required: true
+produces: an integration layer with malformed-output, timeout, and rate-limit tests
+gate: code-change
+instructions_file: instructions.md

@@ -1,0 +1,15 @@
+id: frontend-data-flow
+name: Frontend Data Flow
+version: 1.0.0
+description: 'Architect client state and server-cache strategy in TypeScript: fetch/mutation
+  flows, the four async UI states, boundary typing. Use when a web client grows past trivial
+  state.'
+domain: web
+task_class: code_generation
+inputs:
+- name: api_contract
+  description: the contract the client consumes
+  required: true
+produces: a state architecture with typed API boundaries and four-state coverage
+gate: code-change
+instructions_file: instructions.md

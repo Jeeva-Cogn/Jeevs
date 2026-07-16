@@ -1,0 +1,15 @@
+id: query-optimization
+name: Query Optimization
+version: 1.0.0
+description: 'Diagnose and fix slow PostgreSQL queries with EXPLAIN evidence: indexes, plan
+  shapes, N+1 elimination. Use when a query misses its latency budget or a list endpoint scales
+  badly.'
+domain: production
+task_class: deep_reasoning
+inputs:
+- name: slow_query
+  description: the query or endpoint with timings and volumes
+  required: true
+produces: optimized queries/indexes with before/after plans and stated improvements
+gate: code-change
+instructions_file: instructions.md

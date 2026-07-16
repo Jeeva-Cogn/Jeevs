@@ -1,0 +1,15 @@
+id: relational-schema-design
+name: Relational Schema Design
+version: 1.0.0
+description: Design a PostgreSQL schema — tables, constraints, nullability, delete policy,
+  PII classification — before migrations are written. Use for any new persistent shape or
+  structural redesign.
+domain: production
+task_class: deep_reasoning
+inputs:
+- name: domain_requirements
+  description: entities, relationships, volumes, and access patterns
+  required: true
+produces: a target schema design (DDL + rationale) with constraints and data classification
+gate: document
+instructions_file: instructions.md

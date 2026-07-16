@@ -1,0 +1,17 @@
+technologies:
+- pytest
+- openapi
+- httpx
+- python
+requires:
+- skill: api-contract-design
+  constraint: '>=1.0'
+- skill: test-suite-design
+  constraint: '>=1.0'
+prerequisites: []
+compatibility:
+  pytest: '>=8.0'
+  python: '>=3.11'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

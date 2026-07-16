@@ -1,0 +1,17 @@
+id: redis-caching
+name: Redis Caching
+version: 1.0.0
+description: 'Add caches that stay correct: keys, TTLs, invalidation designed before the cache
+  exists, degradation to the uncached path. Use only when a measurement demands a cache.'
+domain: production
+task_class: code_generation
+inputs:
+- name: measurement
+  description: the numbers proving a cache is needed
+  required: true
+- name: staleness_tolerance
+  description: how stale the domain can accept this data being
+  required: true
+produces: a cache with stated staleness windows, an invalidation map, and fallback tests
+gate: code-change
+instructions_file: instructions.md

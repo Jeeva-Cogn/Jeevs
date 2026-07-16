@@ -1,0 +1,14 @@
+technologies:
+- python
+- oauth2
+- oidc
+requires:
+- skill: fastapi-service-scaffold
+  constraint: '>=1.0'
+prerequisites:
+- identity provider decided and reachable in the target environment
+compatibility:
+  python: '>=3.11'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

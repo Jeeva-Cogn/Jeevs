@@ -1,0 +1,14 @@
+id: observability-wiring
+name: Observability Wiring
+version: 1.0.0
+description: 'Make systems explain themselves: structured logs with ids, canonical metrics,
+  trace/correlation propagation, budget-tied alerts. Use with every feature, not after incidents.'
+domain: production
+task_class: code_generation
+inputs:
+- name: surfaces
+  description: the endpoints/jobs and their stated budgets
+  required: true
+produces: telemetry wiring whose emitted output matches canonical names, captured
+gate: code-change
+instructions_file: instructions.md

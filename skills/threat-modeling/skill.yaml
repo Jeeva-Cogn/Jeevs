@@ -1,0 +1,17 @@
+id: threat-modeling
+name: Threat Modeling
+version: 1.0.0
+description: 'Model attacks before attackers do: trust boundaries, abuse cases, ranked mitigations.
+  Use for outward-facing designs, auth-touching changes, and new integrations.'
+domain: software-engineering
+task_class: deep_reasoning
+inputs:
+- name: design_under_review
+  description: the design/diff and its deployment topology
+  required: true
+- name: data_classification
+  description: what data the surface touches
+  required: true
+produces: a threat model with per-threat mitigation-or-acceptance, severity-ranked
+gate: document
+instructions_file: instructions.md

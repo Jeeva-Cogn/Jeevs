@@ -1,0 +1,14 @@
+id: contract-testing
+name: Contract Testing
+version: 1.0.0
+description: 'Prove implementations match published contracts: schema conformance suites,
+  drift detection both directions, N-1 compatibility. Use for every published API surface.'
+domain: fastapi
+task_class: code_generation
+inputs:
+- name: published_contract
+  description: the OpenAPI document that is the promise
+  required: true
+produces: conformance suites wired into CI with per-route captured runs
+gate: api-endpoint
+instructions_file: instructions.md

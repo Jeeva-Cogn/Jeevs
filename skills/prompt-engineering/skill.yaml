@@ -1,0 +1,17 @@
+id: prompt-engineering
+name: Prompt Engineering
+version: 1.0.0
+description: 'Author production prompts as code: the house shape, typed templates, eval sets,
+  injection framing. Use when creating or changing any prompt with production consequences.'
+domain: ai-integration
+task_class: code_generation
+inputs:
+- name: target_behavior
+  description: what the prompt must reliably produce
+  required: true
+- name: eval_inputs
+  description: representative inputs with expected properties
+  required: true
+produces: versioned prompt templates with eval deltas as evidence
+gate: code-change
+instructions_file: instructions.md

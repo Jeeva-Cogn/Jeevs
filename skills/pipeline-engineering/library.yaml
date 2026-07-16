@@ -1,0 +1,11 @@
+technologies:
+- github-actions
+- git
+requires:
+- skill: git-workflow
+  constraint: '>=1.0'
+prerequisites: []
+compatibility: {}
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

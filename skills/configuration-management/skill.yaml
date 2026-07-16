@@ -1,0 +1,14 @@
+id: configuration-management
+name: Configuration Management
+version: 1.0.0
+description: 'Type and layer configuration: pydantic-settings, env-var overrides, fail-fast
+  validation, secrets never in config files. Use when creating services or taming config sprawl.'
+domain: python
+task_class: code_generation
+inputs:
+- name: config_surface
+  description: every tunable the service currently reads, from wherever
+  required: true
+produces: a typed settings layer validated at startup with documented variables
+gate: code-change
+instructions_file: instructions.md

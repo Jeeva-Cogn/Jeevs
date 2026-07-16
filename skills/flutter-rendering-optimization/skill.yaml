@@ -1,0 +1,14 @@
+id: flutter-rendering-optimization
+name: Flutter Rendering Optimization
+version: 1.0.0
+description: 'Hold the 16ms frame budget: widget-tree structure, rebuild scoping, jank diagnosis
+  from traces. Use when frames drop or widget trees grow tangled.'
+domain: flutter
+task_class: code_generation
+inputs:
+- name: jank_report
+  description: the interaction, device profile, and captured trace
+  required: true
+produces: restructured widgets with before/after DevTools trace evidence
+gate: mobile-build
+instructions_file: instructions.md

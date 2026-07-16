@@ -1,0 +1,11 @@
+technologies:
+- redis
+- python
+requires: []
+prerequisites: []
+compatibility:
+  redis: '>=7.0'
+  python: '>=3.11'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

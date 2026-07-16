@@ -1,0 +1,14 @@
+id: design-system-construction
+name: Design System Construction
+version: 1.0.0
+description: 'Build the web design system: components, layout primitives, responsive behavior,
+  dual theming. Use when starting a web UI or when ad hoc styles start accreting.'
+domain: web
+task_class: code_generation
+inputs:
+- name: design_intent
+  description: visual direction, breakpoints, and brand constraints
+  required: true
+produces: reusable, themed, responsive components with usage examples
+gate: code-change
+instructions_file: instructions.md

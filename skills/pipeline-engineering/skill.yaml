@@ -1,0 +1,14 @@
+id: pipeline-engineering
+name: Pipeline Engineering
+version: 1.0.0
+description: 'Build CI that mirrors local tooling: required checks, caching, runtime budgets,
+  red-means-stop. Use when creating or tuning pipelines.'
+domain: production
+task_class: code_generation
+inputs:
+- name: tooling_config
+  description: the committed local tool configuration CI must mirror
+  required: true
+produces: pipeline definitions with green runs and demonstrated local/CI parity
+gate: code-change
+instructions_file: instructions.md

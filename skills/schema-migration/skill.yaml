@@ -1,0 +1,17 @@
+id: schema-migration
+name: Schema Migration
+version: 1.0.0
+description: 'Change schemas while systems run: Alembic migrations sequenced expand-migrate-contract,
+  rehearsed, with a rollback path. Use for every schema or data migration.'
+domain: production
+task_class: code_generation
+inputs:
+- name: target_design
+  description: the settled schema design to migrate toward
+  required: true
+- name: deployment_topology
+  description: what code versions run during the change
+  required: true
+produces: staged migration files with tested down-paths and a rehearsal record
+gate: code-change
+instructions_file: instructions.md

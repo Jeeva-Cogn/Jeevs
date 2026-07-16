@@ -1,0 +1,11 @@
+technologies:
+- html
+- css
+- typescript
+requires: []
+prerequisites: []
+compatibility:
+  typescript: '>=5.0'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

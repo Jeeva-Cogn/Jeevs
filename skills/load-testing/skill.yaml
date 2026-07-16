@@ -1,0 +1,18 @@
+id: load-testing
+name: Load Testing
+version: 1.0.0
+description: 'Verify capacity at the percentile that hurts: load design against stated budgets,
+  p95/p99 capture, regression triage. Use before first release of a hot path and after changes
+  to one.'
+domain: production
+task_class: deep_reasoning
+inputs:
+- name: budgets
+  description: the stated latency/throughput budgets per surface
+  required: true
+- name: load_profile
+  description: expected concurrency and request mix
+  required: true
+produces: load reports with p95/p99 against budget and capacity recommendations
+gate: code-change
+instructions_file: instructions.md

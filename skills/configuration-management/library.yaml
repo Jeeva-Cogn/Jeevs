@@ -1,0 +1,11 @@
+technologies:
+- python
+- pydantic-settings
+requires: []
+prerequisites: []
+compatibility:
+  python: '>=3.11'
+  pydantic-settings: '>=2.0'
+status: active
+upgrade_notes:
+- '1.0.0: initial release (Phase 3A skill library)'

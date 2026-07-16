@@ -1,0 +1,14 @@
+id: release-orchestration
+name: Release Orchestration
+version: 1.0.0
+description: 'Ship boring releases: semver, changelogs, build-once-promote-many, post-release
+  verification, rollback triggers written first. Use for every release path.'
+domain: production
+task_class: code_generation
+inputs:
+- name: release_scope
+  description: what ships, from which green commit
+  required: true
+produces: a tagged, verified release with changelog and rollback runbook
+gate: code-change
+instructions_file: instructions.md

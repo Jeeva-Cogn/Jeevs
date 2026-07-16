@@ -1,0 +1,14 @@
+id: database-operations
+name: Database Operations
+version: 1.0.0
+description: 'Operate PostgreSQL safely: pool sizing, backup automation with restore rehearsal,
+  retention, destructive-op guardrails. Use for data-store operational setup and drills.'
+domain: production
+task_class: code_generation
+inputs:
+- name: data_policies
+  description: retention, RPO/RTO targets, and connection topology
+  required: true
+produces: pooling/backup configuration with a captured restore rehearsal
+gate: code-change
+instructions_file: instructions.md

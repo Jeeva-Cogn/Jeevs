@@ -1,0 +1,14 @@
+id: async-task-discipline
+name: Async Task Discipline
+version: 1.0.0
+description: 'Apply structured concurrency in asyncio: task lifecycles, cancellation, timeouts,
+  blocking-call elimination. Use for any coroutine code, workers, or event-loop latency diagnosis.'
+domain: python
+task_class: code_generation
+inputs:
+- name: async_surface
+  description: the coroutine code or symptom under work
+  required: true
+produces: non-blocking, structurally concurrent async code with reproducing tests
+gate: code-change
+instructions_file: instructions.md

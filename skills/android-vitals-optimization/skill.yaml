@@ -1,0 +1,14 @@
+id: android-vitals-optimization
+name: Android Vitals Optimization
+version: 1.0.0
+description: 'Fix platform-level Android performance: cold start, memory, battery, Play vitals.
+  Use when a budget is breached or vitals regress.'
+domain: android
+task_class: code_generation
+inputs:
+- name: vitals_data
+  description: profiler captures or Play vitals identifying the regression
+  required: true
+produces: performance fixes with before/after profiler captures against stated budgets
+gate: mobile-build
+instructions_file: instructions.md

@@ -1,0 +1,15 @@
+id: static-analysis-policy
+name: Static Analysis Policy
+version: 1.0.0
+description: 'Configure the automated review surface: ruff/mypy/analyzer strictness as committed
+  policy, custom rules, suppression hygiene, incremental tightening. Use when setting up or
+  hardening analysis.'
+domain: software-engineering
+task_class: code_review
+inputs:
+- name: codebase_state
+  description: current config, violation counts, and debt hotspots
+  required: true
+produces: committed analysis configuration with clean runs and parity local-vs-CI
+gate: code-change
+instructions_file: instructions.md

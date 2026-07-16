@@ -1,0 +1,15 @@
+id: auth-flow-implementation
+name: Authentication Flow Implementation
+version: 1.0.0
+description: 'Implement how callers prove identity: OIDC/OAuth2 flows, token lifecycle, credential
+  hygiene. Use when adding or changing login, sessions, or service-to-service identity.'
+domain: fastapi
+task_class: code_generation
+inputs:
+- name: identity_requirements
+  description: who authenticates, against which provider, with what lifetimes
+  required: true
+produces: working authentication flows with denial-path tests and an authenticated-context
+  contract
+gate: api-endpoint
+instructions_file: instructions.md
