@@ -290,7 +290,8 @@ class AutonomousOrchestrator:
         return result
 
     def _ready(self, by_id: dict[str, PlannedTask], run: WorkflowRun,
-               in_flight: dict[str, asyncio.Task]) -> list[PlannedTask]:
+               in_flight: dict[str, asyncio.Task[TaskOutcome]]
+               ) -> list[PlannedTask]:
         ready = []
         for task_id, task in by_id.items():
             state = run.steps[task_id]

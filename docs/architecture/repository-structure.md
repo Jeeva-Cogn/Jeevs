@@ -84,7 +84,19 @@ Jeevs-AI/
     ├── api/                   The FastAPI control plane: REST + SSE + WebSocket
     │                          routers, auth/security, app factory
     ├── cli.py                 The `jeevs` command-line interface
-    └── sdk.py                 The JeevsClient Python SDK (local + remote modes)
+    ├── sdk.py                 The JeevsClient Python SDK (local + remote modes)
+    │
+    │                          — Phase 5: the autonomy layer. Composes every
+    │                          frozen contract into autonomous behaviour; no
+    │                          prior package changes. —
+    └── autonomy/              Autonomous OS layer: goal→plan planner,
+                               cancel/rollback/priority orchestrator, tiered
+                               memory manager, durable event log, telemetry/
+                               tracing, declarative (YAML/JSON/Python) workflow
+                               engine with a sandboxed evaluator, plugin
+                               marketplace (Ed25519 signatures), advisory
+                               learning layer, and the AutonomyRuntime
+                               composition root.
 
 skills/                        The engineering skill library (Phase 3A):
                                38 skill packages, each `<id>/skill.yaml`

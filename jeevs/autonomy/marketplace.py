@@ -206,7 +206,7 @@ def load_package(directory: Path) -> PluginPackage:
 def discover_packages(root: Path) -> list[PluginPackage]:
     """Every ``<root>/<id>/`` directory that holds a valid package."""
     root = Path(root)
-    packages = []
+    packages: list[PluginPackage] = []
     if not root.is_dir():
         return packages
     for child in sorted(root.iterdir()):

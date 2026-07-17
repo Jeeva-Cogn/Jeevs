@@ -40,6 +40,17 @@ Start with the architecture, then descend into subsystems as needed:
    composition root and its three surfaces, and the platform-service,
    model-provider, and cloud-provider layers.
 
+## The autonomy layer (Phase 5)
+
+Jeevs as an autonomous engineering operating system — planning, executing,
+monitoring, recovering, learning, and coordinating multi-step work by
+composing the frozen contracts.
+
+- [`autonomy/architecture.md`](autonomy/architecture.md) — the reuse
+  principle, the eight modules (planner, orchestrator, memory, event log,
+  telemetry, declarative workflows, marketplace, learning), and the
+  `AutonomyRuntime` composition root.
+
 ## Control plane, CLI, SDK, and ecosystem (Phase 4)
 
 The runnable platform over the frozen OS. Reference documents:

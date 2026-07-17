@@ -20,7 +20,7 @@ on top of that transport, **without touching the frozen event system**:
 from __future__ import annotations
 
 import contextlib
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from fnmatch import fnmatch
@@ -118,7 +118,7 @@ class EventLog:
         self._kv = kv
         self._sequence = 0
         self._loaded = False
-        self._detach = None
+        self._detach: Callable[[], None] | None = None
 
     async def _ensure_loaded(self) -> None:
         if self._loaded:

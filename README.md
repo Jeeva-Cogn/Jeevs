@@ -123,3 +123,13 @@ documented there and validated at boot. Runtime state is written under
    and the `JeevsClient` SDK (`jeevs/sdk.py`) — all composing the frozen OS,
    Prime, organization, skills, specialist implementations, intelligence,
    and plugin runtime without changing any of them.
+8. **Phase 5 — complete** — the autonomy layer (`jeevs/autonomy/`,
+   [`docs/autonomy/architecture.md`](docs/autonomy/architecture.md)): Jeevs
+   as an autonomous engineering operating system — a goal→plan planner, a
+   cancel/rollback/priority execution orchestrator, a tiered memory manager,
+   a durable replayable event log, tracing/timeline telemetry, a declarative
+   (YAML/JSON/Python) workflow engine with a sandboxed condition evaluator, a
+   plugin marketplace foundation with real Ed25519 signatures, and an
+   advisory learning layer that never trains a model — all composing the
+   frozen contracts, and wired together by the `AutonomyRuntime` composition
+   root without changing any prior layer.

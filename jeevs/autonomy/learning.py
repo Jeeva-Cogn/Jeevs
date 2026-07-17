@@ -21,6 +21,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from statistics import mean
+from typing import Any
 
 # Below this many samples, a statistic is reported but not recommended on —
 # honesty about small-sample noise.
@@ -120,7 +121,7 @@ class LearningEngine:
         if outcome.prompt_id:
             self._by_prompt[outcome.prompt_id].add(outcome)
 
-    def learn_from_observations(self, observations) -> int:
+    def learn_from_observations(self, observations: Any) -> int:
         """Ingest intelligence StepObservations as outcomes. Returns count.
 
         Provider is unknown at the observation level (the observation records

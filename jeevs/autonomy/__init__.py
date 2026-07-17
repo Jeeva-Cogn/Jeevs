@@ -78,6 +78,7 @@ from jeevs.autonomy.planner import (
     default_retry,
     parallel_batches,
 )
+from jeevs.autonomy.runtime import AutonomyRuntime
 from jeevs.autonomy.telemetry import (
     AutonomyMetrics,
     Span,
@@ -87,13 +88,24 @@ from jeevs.autonomy.telemetry import (
     log_context,
     structured_logger,
 )
+from jeevs.autonomy.workflows import (
+    CompiledWorkflow,
+    WorkflowBuilder,
+    WorkflowDefinition,
+    WorkflowError,
+    WorkflowStep,
+    compile_workflow,
+    safe_eval,
+)
 
 __all__ = [
     "AutonomousOrchestrator",
     "AutonomousPlan",
     "AutonomyEvents",
     "AutonomyMetrics",
+    "AutonomyRuntime",
     "CancellationToken",
+    "CompiledWorkflow",
     "Decomposer",
     "DependencyResolver",
     "EventLog",
@@ -116,10 +128,16 @@ __all__ = [
     "TaskContext",
     "TaskOutcome",
     "TaskRunner",
+    "WorkflowBuilder",
+    "WorkflowDefinition",
+    "WorkflowError",
+    "WorkflowStep",
     "compatible_with",
+    "compile_workflow",
     "discover_packages",
     "generate_keypair",
     "load_package",
+    "safe_eval",
     "satisfies",
     "sign_package",
     "verify_package",
