@@ -20,6 +20,16 @@ identical in both, and every capability runs on one machine.
 """
 
 from jeevs.distributed.coordinator import Coordinator
+from jeevs.distributed.cron import CronError, CronExpression
+from jeevs.distributed.memory import (
+    CacheEntry,
+    DistributedCache,
+    JournalEntry,
+    MemoryJournal,
+    MemorySynchronizer,
+    ReplicatedMemoryStore,
+    resolve_conflict,
+)
 from jeevs.distributed.queue import (
     DistributedQueue,
     QueuedTask,
@@ -27,16 +37,37 @@ from jeevs.distributed.queue import (
     TaskState,
 )
 from jeevs.distributed.registry import WorkerInfo, WorkerRegistry
+from jeevs.distributed.scheduler import (
+    ScheduledJob,
+    Scheduler,
+    SchedulerError,
+    TickReport,
+    TriggerKind,
+)
 from jeevs.distributed.worker import WorkerHandler, WorkerNode
 
 __all__ = [
+    "CacheEntry",
     "Coordinator",
+    "CronError",
+    "CronExpression",
+    "DistributedCache",
     "DistributedQueue",
+    "JournalEntry",
+    "MemoryJournal",
+    "MemorySynchronizer",
+    "ReplicatedMemoryStore",
     "QueueError",
     "QueuedTask",
+    "ScheduledJob",
+    "Scheduler",
+    "SchedulerError",
     "TaskState",
+    "TickReport",
+    "TriggerKind",
     "WorkerHandler",
     "WorkerInfo",
     "WorkerNode",
     "WorkerRegistry",
+    "resolve_conflict",
 ]
