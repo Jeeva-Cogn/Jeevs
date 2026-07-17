@@ -31,6 +31,34 @@ Start with the architecture, then descend into subsystems as needed:
    safe composition, and the organization bridge; the generated
    [`architecture/skill-dependency-graph.md`](architecture/skill-dependency-graph.md)
    shows the dependency edges.
+7. [`architecture/specialist-implementations.md`](architecture/specialist-implementations.md)
+   and [`architecture/intelligence-and-plugins.md`](architecture/intelligence-and-plugins.md)
+   — the specialist executors (Phase 3B) and the plugin runtime plus
+   engineering intelligence (Phase 3C).
+8. [`control-plane/architecture.md`](control-plane/architecture.md) — the
+   enterprise control plane and ecosystem (Phase 4): the platform
+   composition root and its three surfaces, and the platform-service,
+   model-provider, and cloud-provider layers.
+
+## Control plane, CLI, SDK, and ecosystem (Phase 4)
+
+The runnable platform over the frozen OS. Reference documents:
+
+- [`control-plane/architecture.md`](control-plane/architecture.md) — how
+  the platform composes the frozen architecture; the one composition, three
+  surfaces.
+- [`control-plane/api-reference.md`](control-plane/api-reference.md) — every
+  REST/streaming endpoint, scopes, and status codes.
+- [`control-plane/cli-reference.md`](control-plane/cli-reference.md) — the
+  `jeevs` command-line interface.
+- [`control-plane/sdk-guide.md`](control-plane/sdk-guide.md) — the
+  `JeevsClient` Python SDK, local and remote modes.
+- [`control-plane/provider-guide.md`](control-plane/provider-guide.md) —
+  real model and cloud provider integration.
+- [`control-plane/deployment-guide.md`](control-plane/deployment-guide.md) —
+  running, configuring, and operating a deployment.
+- [`control-plane/security-guide.md`](control-plane/security-guide.md) —
+  identity, secrets, audit, and the structural security properties.
 
 ## Subsystem documents
 

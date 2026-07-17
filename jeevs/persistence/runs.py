@@ -13,6 +13,11 @@ return the authoritative instance — the cache preserves that identity
 JSON snapshot. After a restart the cache is empty and ``load`` decodes the
 snapshot; the fidelity contract is stated in
 :mod:`jeevs.persistence.serialization`.
+
+The cache is named ``_runs`` — the same private attribute the reference
+:class:`jeevs.workflow.InMemoryRunStore` exposes — so the intelligence
+collector's directive ingestion (which reads ``runs._runs`` on whichever
+store Prime is composed with) works identically against this backend.
 """
 
 from __future__ import annotations
@@ -36,7 +41,7 @@ class SqliteRunStore:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         self._conn = sqlite3.connect(str(path), check_same_thread=False)
         self._lock = threading.Lock()
-        self._live: dict[str, WorkflowRun] = {}
+        self._runs: dict[str, WorkflowRun] = {}
         with self._lock:
             self._conn.execute("PRAGMA journal_mode=WAL")
             self._conn.execute(
@@ -51,7 +56,7 @@ class SqliteRunStore:
         # Encoding happens before anything is written: a run that cannot be
         # snapshotted (unserializable step output) must fail loudly here.
         snapshot = json.dumps(encode_run(run))
-        self._live[run.run_id] = run
+        self._runs[run.run_id] = run
 
         def _save() -> None:
             with self._lock:
@@ -67,7 +72,7 @@ class SqliteRunStore:
         await asyncio.to_thread(_save)
 
     async def load(self, run_id: str) -> WorkflowRun:
-        live = self._live.get(run_id)
+        live = self._runs.get(run_id)
         if live is not None:
             return live
 
@@ -83,7 +88,7 @@ class SqliteRunStore:
         if raw is None:
             raise UnknownRunError(run_id)
         run = decode_run(json.loads(raw))
-        self._live[run_id] = run
+        self._runs[run_id] = run
         return run
 
     async def list_active(self) -> list[str]:
@@ -105,7 +110,7 @@ class SqliteRunStore:
         """Drop the live object (a terminal run no longer needs identity);
 
         the durable snapshot remains loadable."""
-        self._live.pop(run_id, None)
+        self._runs.pop(run_id, None)
 
     def close(self) -> None:
         with self._lock:

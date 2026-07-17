@@ -6,11 +6,15 @@ Jeevs is a permanent engineering platform: an operating system whose job is to
 take software engineering work — websites, mobile apps (Android and Flutter),
 Python/FastAPI backends, AI systems, automation — from request to verified,
 production-grade delivery. The user interacts with one interface, **Prime, the
-Executive Engineering Director**, who will coordinate a team of specialist
-agents. Prime and the specialists are **Phase 2**; this repository currently
-contains **Phase 1: the operating system itself** — the kernel, the sixteen
-subsystems every future agent must operate through, and the governance model
-that keeps the whole machine accountable.
+Executive Engineering Director**, who coordinates a team of 35 specialist
+agents. The repository now spans the full stack: **the operating system**
+(the kernel and sixteen subsystems every agent operates through), **Prime**
+and **the engineering organization**, **the skill library** and **specialist
+implementations**, **engineering intelligence** and **the plugin runtime**,
+and — as of Phase 4 — **the enterprise control plane**: durable persistence,
+real model and cloud providers, and the FastAPI/CLI/SDK surfaces that make
+the platform runnable. The phase roadmap below tracks how each layer was
+built on the stable contracts beneath it.
 
 ## Why an operating system, not a script
 
@@ -106,7 +110,16 @@ documented there and validated at boot. Runtime state is written under
    governed, health-tracked capability dispatch with real local providers;
    versioned resource observations, the analytics engine, dashboards, and
    the approval-gated improvement pipeline.
-7. **Phase 4+** — the model-backed cognition/advisor providers (behind the
-   existing seams), cloud provider bindings as environments arrive,
-   persistence backends (SQLite implementations of the store protocols),
-   and the FastAPI control plane.
+7. **Phase 4 — complete** — the enterprise control plane and ecosystem
+   ([`docs/control-plane/architecture.md`](docs/control-plane/architecture.md)):
+   durable persistence behind the frozen store protocols
+   (`jeevs/persistence/`), real model providers — Anthropic via the official
+   SDK, OpenAI-compatible, Gemini — with routing, retry, fallback, health,
+   and cost (`jeevs/providers/`), real cloud provider clients
+   (`jeevs/cloud/`), the `JeevsPlatform` composition root with identity,
+   encrypted secrets, layered settings, and project/workspace/session
+   management (`jeevs/platform/`), the FastAPI control plane with REST, SSE,
+   and WebSocket surfaces (`jeevs/api/`), the `jeevs` CLI (`jeevs/cli.py`),
+   and the `JeevsClient` SDK (`jeevs/sdk.py`) — all composing the frozen OS,
+   Prime, organization, skills, specialist implementations, intelligence,
+   and plugin runtime without changing any of them.

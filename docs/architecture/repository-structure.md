@@ -57,10 +57,34 @@ Jeevs-AI/
     │                          capability interfaces, the cognition seam, the
     │                          shared SpecialistExecutor lifecycle, 35
     │                          procedures (procedures/), assembly factory
-    └── intelligence/          Engineering Intelligence (Phase 3C): versioned
-                               observations, collector, analytics engine,
-                               dashboard renderer, approval-gated improvement
-                               pipeline. Observes public seams; never controls.
+    ├── intelligence/          Engineering Intelligence (Phase 3C): versioned
+    │                          observations, collector, analytics engine,
+    │                          dashboard renderer, approval-gated improvement
+    │                          pipeline. Observes public seams; never controls.
+    │
+    │                          — Phase 4: the runnable platform. Everything
+    │                          below composes the frozen OS from above; no
+    │                          subsystem, Prime, organization, skill, agent,
+    │                          intelligence, or plugin-runtime file changes. —
+    ├── persistence/           Durable stores behind the frozen protocols:
+    │                          KV contract + memory/file/SQLite backends,
+    │                          SqliteMemoryStore/SqliteRunStore, backend registry
+    ├── providers/             Real model providers: Anthropic (official SDK),
+    │                          OpenAI-compatible, Gemini; routing/retry/fallback/
+    │                          health/cost service; cognition adapters for the seams
+    ├── cloud/                 Real cloud clients for the frozen provider
+    │                          contracts + six deployment platforms; validated
+    │                          registry (GitHub, Supabase, Firebase, AWS/Azure/
+    │                          GCloud via CLIs, Cloudflare, Railway, Render,
+    │                          Vercel, Netlify, Neon)
+    ├── platform/              The composition root (JeevsPlatform) + control-
+    │                          plane services: capability bundles, governed
+    │                          assembly, auth, secrets, settings, project/
+    │                          workspace/session managers, event bridge
+    ├── api/                   The FastAPI control plane: REST + SSE + WebSocket
+    │                          routers, auth/security, app factory
+    ├── cli.py                 The `jeevs` command-line interface
+    └── sdk.py                 The JeevsClient Python SDK (local + remote modes)
 
 skills/                        The engineering skill library (Phase 3A):
                                38 skill packages, each `<id>/skill.yaml`
@@ -121,8 +145,12 @@ their first real content:
 
 | Path | Phase | Purpose |
 |---|---|---|
-| `plugins/` | 4 | Installed directory plugins (`<id>/plugin.yaml` + package), discovered per `extensions.plugin_dirs` — third-party extensions; the first-party capability plugins are hosted by the runtime in code |
-| `jeevs/api/` | 4 | FastAPI control plane exposing health, runs, escalations, dashboards (the `api` extra in pyproject.toml) |
+| `plugins/` | later | Installed directory plugins (`<id>/plugin.yaml` + package), discovered per `extensions.plugin_dirs` — third-party extensions; the first-party capability plugins are hosted by the runtime in code (Phase 3C) and composed with real backends (Phase 4) |
+
+`jeevs/api/` arrived in Phase 4 as the FastAPI control plane, alongside
+`jeevs/persistence/`, `jeevs/providers/`, `jeevs/cloud/`, `jeevs/platform/`,
+`jeevs/cli.py`, and `jeevs/sdk.py` — all listed in the tree above. See
+[`control-plane/architecture.md`](../control-plane/architecture.md).
 
 ## Rules for adding anything new
 

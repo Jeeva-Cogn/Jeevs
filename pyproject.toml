@@ -16,6 +16,9 @@ dependencies = [
     "PyYAML>=6.0",
 ]
 
+[project.scripts]
+jeevs = "jeevs.cli:main"
+
 [project.optional-dependencies]
 # The control plane (jeevs/api/, CLI, SDK): FastAPI app, encrypted secrets,
 # HTTP transport shared with the SDK's remote mode. Optional so the kernel
@@ -51,6 +54,11 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# FastAPI's dependency-injection idiom puts Depends()/Query()/Header() calls
+# in argument defaults — the framework's documented, intended pattern.
+"jeevs/api/**" = ["B008"]
 
 [tool.mypy]
 python_version = "3.11"
