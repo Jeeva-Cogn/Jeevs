@@ -1,0 +1,10 @@
+id: hello-metrics
+name: Hello Metrics
+version: 0.1.0
+description: A sample plugin that emits a custom metric on activation.
+entry_point: hello_metrics.plugin
+capabilities:
+  - metrics
+  - events
+requires_jeevs: "0.1"
+python_dependencies: []
