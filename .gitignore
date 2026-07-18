@@ -18,6 +18,12 @@ htmlcov/
 # Jeevs runtime state (created by the kernel at boot; never committed)
 .jeevs/
 
+# Generated release/certification/benchmark output (reproducible via the
+# `python -m jeevs.certification.release_main` / `jeevs.benchmarks` tools)
+release/
+benchmarks/
+certs/
+
 # Local environment / secrets
 .env
 .env.*
