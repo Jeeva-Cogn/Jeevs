@@ -89,14 +89,42 @@ Jeevs-AI/
     │                          — Phase 5: the autonomy layer. Composes every
     │                          frozen contract into autonomous behaviour; no
     │                          prior package changes. —
-    └── autonomy/              Autonomous OS layer: goal→plan planner,
-                               cancel/rollback/priority orchestrator, tiered
-                               memory manager, durable event log, telemetry/
-                               tracing, declarative (YAML/JSON/Python) workflow
-                               engine with a sandboxed evaluator, plugin
-                               marketplace (Ed25519 signatures), advisory
-                               learning layer, and the AutonomyRuntime
-                               composition root.
+    ├── autonomy/              Autonomous OS layer: goal→plan planner,
+    │                          cancel/rollback/priority orchestrator, tiered
+    │                          memory manager, durable event log, telemetry/
+    │                          tracing, declarative (YAML/JSON/Python) workflow
+    │                          engine with a sandboxed evaluator, plugin
+    │                          marketplace (Ed25519 signatures), advisory
+    │                          learning layer, and the AutonomyRuntime
+    │                          composition root.
+    │
+    │                          — Phase 6: distributed & production-grade.
+    │                          Coordinates workers, memory, and artifacts over
+    │                          the frozen durable transport; no prior package
+    │                          changes. —
+    ├── distributed/           Distributed runtime: claim-based DistributedQueue,
+    │                          WorkerRegistry (heartbeats/discovery), WorkerNode,
+    │                          Coordinator (load balancing + failover recovery),
+    │                          Scheduler + cron matcher, and distributed memory
+    │                          (replication, journal, sync, cache).
+    ├── collaboration/         Multi-agent collaboration (delegation, peer
+    │                          review, consensus, ownership, shared workspace —
+    │                          coordinates the frozen specialists, never
+    │                          duplicates one) and human collaboration
+    │                          (approvals, reviews, escalation).
+    ├── artifacts/             Content-addressed artifact store + versioned
+    │                          registry with Ed25519 provenance, integrity/
+    │                          signature verification, and a validated lifecycle.
+    └── security/              Enterprise security: fail-closed RBAC/ABAC,
+                               signed service identities with replay protection,
+                               a tamper-evident hash-chained audit log, durable
+                               quotas, and shared crypto primitives.
+
+deploy/                        Production deployment (Phase 6H): a non-root,
+                               health-checked Dockerfile, docker-compose,
+                               Kubernetes manifests (zero-downtime rolling
+                               updates + health probes), a Helm chart, and the
+                               DISASTER_RECOVERY runbook.
 
 skills/                        The engineering skill library (Phase 3A):
                                38 skill packages, each `<id>/skill.yaml`

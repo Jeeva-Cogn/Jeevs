@@ -11,10 +11,12 @@ agents. The repository now spans the full stack: **the operating system**
 (the kernel and sixteen subsystems every agent operates through), **Prime**
 and **the engineering organization**, **the skill library** and **specialist
 implementations**, **engineering intelligence** and **the plugin runtime**,
-and — as of Phase 4 — **the enterprise control plane**: durable persistence,
-real model and cloud providers, and the FastAPI/CLI/SDK surfaces that make
-the platform runnable. The phase roadmap below tracks how each layer was
-built on the stable contracts beneath it.
+**the enterprise control plane** (durable persistence, real model and cloud
+providers, and the FastAPI/CLI/SDK surfaces), **the autonomy layer**, and —
+as of Phase 6 — **the distributed, production-grade runtime**: coordinated
+workers, distributed memory and artifacts, scheduling, enterprise security,
+and deployment. The phase roadmap below tracks how each layer was built on the
+stable contracts beneath it.
 
 ## Why an operating system, not a script
 
@@ -133,3 +135,26 @@ documented there and validated at boot. Runtime state is written under
    advisory learning layer that never trains a model — all composing the
    frozen contracts, and wired together by the `AutonomyRuntime` composition
    root without changing any prior layer.
+9. **Phase 6 — complete** — the distributed, production-grade operating system
+   (`jeevs/distributed/`, `jeevs/collaboration/`, `jeevs/artifacts/`,
+   `jeevs/security/`, `deploy/`,
+   [`docs/distributed/architecture.md`](docs/distributed/architecture.md)):
+   a distributed runtime — durable claim-based work queue, worker registry
+   with heartbeats and discovery, worker nodes, and a coordinator with
+   pull-based load balancing and failover recovery — coordinating over the
+   frozen persistence and event contracts; multi-agent collaboration
+   (delegation, peer review, consensus, ownership, shared workspace) that
+   coordinates the frozen specialists and never duplicates one; distributed
+   memory (replication, journal, incremental sync, conflict resolution,
+   distributed cache) over the frozen memory contract; a production scheduler
+   (cron/interval/delayed jobs with dependencies, quotas, concurrency limits,
+   and backpressure) built on a from-scratch cron matcher; a content-addressed
+   artifact system with Ed25519 provenance, integrity/signature verification,
+   and a validated lifecycle; human collaboration (approvals, reviews,
+   escalation) on Prime's requester ≠ resolver discipline; enterprise security
+   (fail-closed RBAC/ABAC, signed service identities with replay protection, a
+   tamper-evident hash-chained audit log, durable quotas); and production
+   deployment (a non-root health-checked Docker image, Kubernetes manifests
+   with zero-downtime rolling updates and health probes, a Helm chart, and a
+   disaster-recovery runbook) — every distributed capability runs on a single
+   machine, and no frozen contract is changed.

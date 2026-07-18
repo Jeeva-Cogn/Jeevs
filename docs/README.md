@@ -51,6 +51,24 @@ composing the frozen contracts.
   telemetry, declarative workflows, marketplace, learning), and the
   `AutonomyRuntime` composition root.
 
+## The distributed, production-grade runtime (Phase 6)
+
+Jeevs coordinated across workers, processes, and deployments — a distributed
+runtime, multi-agent and human collaboration, distributed memory and
+artifacts, scheduling, enterprise security, and production deployment — all
+composing the frozen contracts. Every distributed capability runs on a single
+machine.
+
+- [`distributed/architecture.md`](distributed/architecture.md) — the honesty
+  principle (real coordination logic over the platform's own durable
+  transport, no simulated distribution), the reuse map, the eight modules
+  (6A distributed runtime, 6B multi-agent collaboration, 6C distributed
+  memory, 6D scheduler, 6E artifacts, 6F human collaboration, 6G security,
+  6H deployment), and how each degrades cleanly to one machine.
+- [`../deploy/README.md`](../deploy/README.md) and
+  [`../deploy/DISASTER_RECOVERY.md`](../deploy/DISASTER_RECOVERY.md) — the
+  deployment artifacts and the recovery runbook.
+
 ## Control plane, CLI, SDK, and ecosystem (Phase 4)
 
 The runnable platform over the frozen OS. Reference documents:

@@ -1,0 +1,14 @@
+apiVersion: v2
+name: jeevs
+description: Jeevs Software — the AI Software Engineering Operating System control plane
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - ai
+  - agents
+  - software-engineering
+  - control-plane
+home: https://code.claude.com/docs
+maintainers:
+  - name: Jeevs Software

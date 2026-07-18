@@ -258,7 +258,7 @@ class ArtifactRegistry:
 
 
 def _with(artifact: Artifact, **changes: Any) -> Artifact:
-    data = {
+    data: dict[str, Any] = {
         "artifact_id": artifact.artifact_id, "name": artifact.name,
         "version": artifact.version, "content_hash": artifact.content_hash,
         "size": artifact.size, "media_type": artifact.media_type,

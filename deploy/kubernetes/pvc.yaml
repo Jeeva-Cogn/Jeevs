@@ -1,0 +1,15 @@
+# Persistent state for the control plane (SQLite backend, vault key, etc.).
+# For multi-replica deployments, switch the platform to a shared PostgreSQL/
+# Redis persistence backend and drop this PVC in favour of that service.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: jeevs-state
+  labels:
+    app.kubernetes.io/name: jeevs
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi

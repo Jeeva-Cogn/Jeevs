@@ -1,0 +1,52 @@
+replicaCount: 2
+
+image:
+  repository: jeevs/control-plane
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+# Horizontal scaling.
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+
+# Rolling updates with zero unavailable pods.
+rollingUpdate:
+  maxUnavailable: 0
+  maxSurge: 1
+
+persistence:
+  enabled: true
+  size: 5Gi
+  storageClass: ""
+
+# The state directory inside the container.
+stateDir: /var/lib/jeevs
+
+# Model backing is optional; reads work without it.
+secrets:
+  anthropicApiKey: ""
+
+probes:
+  path: /api/v1/health
+  readiness:
+    initialDelaySeconds: 10
+    periodSeconds: 10
+  liveness:
+    initialDelaySeconds: 20
+    periodSeconds: 15

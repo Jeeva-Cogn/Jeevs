@@ -337,7 +337,7 @@ class OwnershipRegistry:
         self._scope.require(owner)
         existing = await self._kv.get(_OWNERSHIP_NS, task_id)
         if existing is not None:
-            return existing["owner"] == owner       # idempotent for same owner
+            return bool(existing["owner"] == owner)  # idempotent for same owner
         await self._kv.put(_OWNERSHIP_NS, task_id,
                            {"owner": owner, "at": datetime.now(UTC).isoformat()})
         return True
