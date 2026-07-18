@@ -28,6 +28,7 @@ EXAMPLES: tuple[str, ...] = (
     "artifact_provenance",
     "plugin_manifest",
     "observability_dashboard",
+    "prime_daily",
 )
 
 
