@@ -3,7 +3,8 @@
     python -m jeevs.interface
 
 Talk to Prime in plain language. Commands: /timeline, /progress, /dashboard,
-/approvals, /approve <id>, /reject <id>, /interrupt <submission>, /quit.
+/approvals, /approve <id>, /reject <id>, /interrupt <submission>, /new <goal>,
+/clear, /resume [id], /summary, /specialists, /repo <path>, /quit.
 Model-backed execution needs ANTHROPIC_API_KEY; without it you can still drive
 the interface and watch the structure (planning, delegation, timeline).
 """
@@ -63,6 +64,27 @@ async def _repl() -> int:
                 ok = await session.interrupt(line.split(" ", 1)[1])
                 print(f"{PRIME_NAME}: "
                       f"{'interrupted.' if ok else 'nothing to interrupt.'}")
+                continue
+            if line == "/clear":
+                session.clear_goal()
+                print(f"{PRIME_NAME}: cleared the current goal.")
+                continue
+            if line == "/summary":
+                print(session.session_summary())
+                continue
+            if line == "/specialists":
+                print(session.explain_selection() or "No specialists engaged yet.")
+                continue
+            if line.startswith("/resume"):
+                parts = line.split(" ", 1)
+                print(session.resume(parts[1] if len(parts) > 1 else ""))
+                continue
+            if line.startswith("/repo "):
+                print(session.attach_repository(line.split(" ", 1)[1]))
+                continue
+            if line.startswith("/new "):
+                last_submission = session.new_goal(line.split(" ", 1)[1])
+                print(f"{PRIME_NAME}: {session.history[-1].text}")
                 continue
             last_submission = session.say(line)
             print(f"{PRIME_NAME}: {session.history[-1].text}")
