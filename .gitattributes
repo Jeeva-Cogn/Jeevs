@@ -1,0 +1,25 @@
+# Normalize line endings: Git stores text with LF, checks out per-platform.
+* text=auto eol=lf
+
+# Explicit text types.
+*.py    text diff=python
+*.md    text
+*.yaml  text
+*.yml   text
+*.toml  text
+*.json  text
+*.cfg   text
+*.ini   text
+*.tpl   text
+Dockerfile text
+
+# Binary — never touched by line-ending normalization.
+*.png   binary
+*.jpg   binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.key   binary
+
+# Keep generated/vendored data out of language stats and diffs where noisy.
+jeevs/certification/api_baseline.json linguist-generated=true

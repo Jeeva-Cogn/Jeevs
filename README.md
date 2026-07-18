@@ -1,5 +1,11 @@
 # Jeevs Software
 
+![release](https://img.shields.io/badge/release-v1.0.0--rc1-blue)
+![python](https://img.shields.io/badge/python-3.11%2B-blue)
+![tests](https://img.shields.io/badge/tests-945%20passing-brightgreen)
+![certification](https://img.shields.io/badge/certification-GO-brightgreen)
+![license](https://img.shields.io/badge/license-Proprietary-lightgrey)
+
 **An AI Software Engineering Operating System.**
 
 Jeevs is a permanent engineering platform: an operating system whose job is to

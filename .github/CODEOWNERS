@@ -1,0 +1,19 @@
+# Code owners for Jeevs. These owners are requested for review on changes to
+# the matching paths. See:
+# https://docs.github.com/articles/about-code-owners
+
+# Default owner for everything in the repo.
+*                       @jeeva-dev06
+
+# Frozen contracts — changes here need extra scrutiny (the certification
+# suite enforces byte-identical frozen surfaces).
+/jeevs/kernel/          @jeeva-dev06
+/jeevs/prime/           @jeeva-dev06
+/jeevs/organization/    @jeeva-dev06
+/jeevs/api/             @jeeva-dev06
+/jeevs/autonomy/        @jeeva-dev06
+
+# Release and certification tooling.
+/jeevs/certification/   @jeeva-dev06
+/jeevs/release/         @jeeva-dev06
+/deploy/                @jeeva-dev06
