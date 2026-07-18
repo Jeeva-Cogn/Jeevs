@@ -2,7 +2,7 @@
 
 ![release](https://img.shields.io/badge/release-v1.0.0--rc1-blue)
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
-![tests](https://img.shields.io/badge/tests-945%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-967%20passing-brightgreen)
 ![certification](https://img.shields.io/badge/certification-GO-brightgreen)
 ![license](https://img.shields.io/badge/license-Proprietary-lightgrey)
 
@@ -181,3 +181,16 @@ documented there and validated at boot. Runtime state is written under
     emits a GO/NO-GO decision. Nothing is fabricated; every guarantee is backed
     by an executable command, and no frozen contract from Phases 1–6 is
     changed. 945+ passing tests.
+11. **Enhancement phase — complete** — best-of-ecosystem ideas merged by
+    composition ([`docs/enhancements/gap-analysis.md`](docs/enhancements/gap-analysis.md)):
+    repository context packing (`jeevs.contextpack`, the Repomix idea —
+    token-budgeted repo→LLM bundles with a code map and secret redaction) and
+    **the Prime experience** (`jeevs.interface`,
+    [`docs/enhancements/prime-experience.md`](docs/enhancements/prime-experience.md)):
+    a conversational session with Prime, a live timeline/progress-tree/
+    dashboard, approvals and interrupt, a terminal client, and an honest,
+    pluggable "Hey Prime" voice pipeline (real orchestration + text/push-to-talk
+    fallback; STT/TTS engines plug into seams — none fabricated). Jeevs's mature
+    core (memory, skills, planning) was kept unchanged; only genuine gaps were
+    enhanced. No frozen contract touched; no API/CLI/SDK change. 967+ passing
+    tests.

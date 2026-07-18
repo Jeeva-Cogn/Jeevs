@@ -13,7 +13,6 @@ import pytest
 
 from jeevs.contextpack import PackOptions, estimate_tokens, pack_repository
 
-
 # Assemble fake secrets at runtime so this test file's *source* contains no
 # literal secret pattern the repo-wide secret scanner would (correctly) flag.
 _FAKE_AWS = "AKIA" + "ABCDEFGHIJKLMNOP"           # AKIA + 16 chars
