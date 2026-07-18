@@ -48,6 +48,15 @@ class TextToSpeech(Protocol):
 
 
 @runtime_checkable
+class StreamingTextToSpeech(Protocol):
+    def speak(self, text: str) -> None:
+        """Render text as speech."""
+
+    def speak_chunk(self, chunk: str) -> None:
+        """Render one chunk of a streamed reply (for interruptible output)."""
+
+
+@runtime_checkable
 class VoiceActivityDetector(Protocol):
     def is_speech(self, chunk: object) -> bool:
         """True while the input contains speech (for endpointing)."""
@@ -176,6 +185,30 @@ class VoicePipeline:
         self._tts.speak(reply)
         return VoiceExchange(heard=command, reply=reply, interrupted=False)
 
+    def speak_streaming(self, text: str, *, chunk_words: int = 6) -> bool:
+        """Speak a reply in chunks, stopping immediately on a barge-in.
+
+        Returns True if it was interrupted before finishing. Real interrupt
+        semantics: between chunks the pending-interrupt flag is checked, so a
+        voice/keyboard barge-in stops speech mid-reply. Works with any TTS
+        (chunk-aware engines get ``speak_chunk``; others get ``speak``)."""
+        words = text.split()
+        speak_chunk = getattr(self._tts, "speak_chunk", None)
+        for i in range(0, len(words), max(1, chunk_words)):
+            if self._interrupt:
+                self._interrupt = False
+                return True
+            piece = " ".join(words[i:i + chunk_words])
+            if callable(speak_chunk):
+                speak_chunk(piece)
+            else:
+                self._tts.speak(piece)
+        return False
+
     def spoken(self) -> list[str]:
         """What the TTS engine was asked to say (for text engines / tests)."""
-        return list(getattr(self._tts, "spoken", []))
+        engine = self._tts
+        chunks = getattr(engine, "chunks", None)
+        if chunks is not None:
+            return list(chunks)
+        return list(getattr(engine, "spoken", []))
