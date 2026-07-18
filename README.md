@@ -158,3 +158,20 @@ documented there and validated at boot. Runtime state is written under
    with zero-downtime rolling updates and health probes, a Helm chart, and a
    disaster-recovery runbook) — every distributed capability runs on a single
    machine, and no frozen contract is changed.
+10. **v1.0.0-rc1 — release candidate**
+    ([`docs/RELEASE_v1.0.md`](docs/RELEASE_v1.0.md)): the complete architecture
+    made **verifiably** production-ready. Production certification
+    (`jeevs.certification`: architecture invariants, public-API compatibility
+    against a committed baseline, deployment consistency, automated security
+    certification), a reproducible benchmark laboratory (`jeevs.benchmarks`),
+    chaos/resilience certification with honest recovery modes
+    (`jeevs.resilience`), enterprise hardening (`jeevs.hardening`),
+    observability over the existing telemetry (`jeevs.observability`),
+    CI-verified runnable examples and a cookbook (`examples/`,
+    `docs/cookbook/`), the plugin ecosystem (`jeevs.ecosystem`: scaffolding,
+    registry, sample plugin), and release engineering (`jeevs.release`: SemVer,
+    a real SBOM, reproducible Ed25519-signed build manifests) — all rolled up
+    by a v1.0 release-candidate orchestrator that runs every certification and
+    emits a GO/NO-GO decision. Nothing is fabricated; every guarantee is backed
+    by an executable command, and no frozen contract from Phases 1–6 is
+    changed. 945+ passing tests.

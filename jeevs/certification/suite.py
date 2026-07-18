@@ -47,6 +47,13 @@ class SuiteResult:
     def passed(self) -> bool:
         return self.status is not Status.FAIL
 
+    def reports_by_name(self, name: str) -> dict[str, Any]:
+        """The named report as a dict, or an empty dict if not run."""
+        for report in self.reports:
+            if report.name == name:
+                return report.as_dict()
+        return {}
+
     def as_dict(self) -> dict[str, Any]:
         return {
             "suite": "production-certification",

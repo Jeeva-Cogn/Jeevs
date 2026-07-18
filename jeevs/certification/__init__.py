@@ -26,6 +26,12 @@ from jeevs.certification.compatibility import (
     write_baseline,
 )
 from jeevs.certification.deployment import certify_deployment
+from jeevs.certification.release import (
+    ReleaseCandidate,
+    assemble,
+    render_summary,
+    write_release_package,
+)
 from jeevs.certification.reports import (
     CertificationReport,
     CheckResult,
@@ -38,14 +44,18 @@ from jeevs.certification.suite import SuiteResult, run_certification
 __all__ = [
     "CertificationReport",
     "CheckResult",
+    "ReleaseCandidate",
     "Status",
     "SuiteResult",
+    "assemble",
     "certify_architecture",
     "certify_compatibility",
     "certify_deployment",
     "certify_security",
     "public_surface",
+    "render_summary",
     "run_certification",
     "worst",
     "write_baseline",
+    "write_release_package",
 ]
