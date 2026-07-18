@@ -21,6 +21,7 @@ from jeevs.certification.architecture import certify_architecture
 from jeevs.certification.compatibility import certify_compatibility
 from jeevs.certification.deployment import certify_deployment
 from jeevs.certification.reports import CertificationReport, Status, worst
+from jeevs.certification.security import certify_security
 
 # Each entry is a named report producer. Keeping them as callables lets a
 # caller run a subset (e.g. only the fast static checks).
@@ -28,6 +29,7 @@ CERTIFIERS: dict[str, Callable[[], CertificationReport]] = {
     "architecture": certify_architecture,
     "compatibility": certify_compatibility,
     "deployment": certify_deployment,
+    "security": certify_security,
 }
 
 

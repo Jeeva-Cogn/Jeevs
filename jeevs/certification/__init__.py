@@ -32,6 +32,7 @@ from jeevs.certification.reports import (
     Status,
     worst,
 )
+from jeevs.certification.security import certify_security
 from jeevs.certification.suite import SuiteResult, run_certification
 
 __all__ = [
@@ -42,6 +43,7 @@ __all__ = [
     "certify_architecture",
     "certify_compatibility",
     "certify_deployment",
+    "certify_security",
     "public_surface",
     "run_certification",
     "worst",
