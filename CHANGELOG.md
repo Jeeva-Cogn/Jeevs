@@ -6,6 +6,29 @@ Changelog and the project adheres to Semantic Versioning.
 ## Unreleased
 
 ### Added
+- Multi-provider AI support with automatic discovery, routing, and
+  failover ([`docs/providers.md`](docs/providers.md)) — additive on the
+  existing provider layer; Prime, the delivery pipeline, and every frozen
+  contract untouched:
+  - `jeevs.providers.catalog`: 14 declared providers (Anthropic, xAI/Grok,
+    OpenAI, Gemini, OpenRouter, GitHub Models, DeepSeek, Qwen, Mistral,
+    Cohere, Groq, Together, Fireworks, Hugging Face) with env vars,
+    endpoints, and recommended models — all overridable via
+    `JEEVS_<ID>_MODEL` / `JEEVS_<ID>_BASE_URL`, no code changes.
+  - `jeevs.providers.discovery`: `discover()` initializes only providers
+    whose keys are set (skips-with-reason otherwise); `ProviderDirectory`
+    with priority (JEEVS_PROVIDER → configured catalog order → optional
+    latency/cost policies), cross-provider failover chains, on-demand real
+    health checks and benchmarks; `AutoCognition` feeds the frozen
+    cognition seam with per-call failover so sessions survive a provider
+    dying mid-way.
+  - No-provider mode: nothing crashes; generation requests raise a clear
+    message listing every supported provider and variable.
+  - CLI: `jeevs providers [list|current|health|benchmark|switch|auto]`
+    (keys never displayed); `.env.example`; `docs/providers.md`.
+  - 21 new hermetic tests covering single/multi provider, failover,
+    missing provider, invalid key, rate limiting, timeout, recovery, and
+    session continuity (suite: 1117).
 - Platform expansion — ten additive expansions composed onto the frozen
   architecture ([`docs/enhancements/platform-expansion.md`](docs/enhancements/platform-expansion.md)):
   - Knowledge platform (`jeevs.knowledge.platform` / `.sources`): the first

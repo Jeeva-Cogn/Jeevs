@@ -36,7 +36,22 @@ from jeevs.providers.base import (
     ModelUnavailableError,
     StreamEvent,
 )
+from jeevs.providers.catalog import (
+    CATALOG_BY_ID,
+    PROVIDER_CATALOG,
+    SUPPORTED_ENV_VARS,
+    ModelRecommendation,
+    ProviderSpec,
+    missing_provider_guidance,
+)
 from jeevs.providers.cognition import ModelCognitionProvider, ModelGenerationBackend
+from jeevs.providers.discovery import (
+    AutoCognition,
+    ConfiguredProvider,
+    HealthProbe,
+    ProviderDirectory,
+    discover,
+)
 from jeevs.providers.gemini_provider import GeminiProvider
 from jeevs.providers.openai_compatible import OpenAICompatibleProvider, local_provider
 from jeevs.providers.pricing import (
@@ -54,11 +69,17 @@ from jeevs.providers.service import (
 
 __all__ = [
     "ANTHROPIC_PRICING",
+    "CATALOG_BY_ID",
+    "DEFAULT_MODEL",
+    "PROVIDER_CATALOG",
+    "SUPPORTED_ENV_VARS",
     "AllModelsFailedError",
     "AnthropicProvider",
+    "AutoCognition",
+    "ConfiguredProvider",
     "CostEstimate",
-    "DEFAULT_MODEL",
     "GeminiProvider",
+    "HealthProbe",
     "ModelAuthError",
     "ModelCapabilities",
     "ModelCognitionProvider",
@@ -68,15 +89,20 @@ __all__ = [
     "ModelProvider",
     "ModelProviderError",
     "ModelRateLimitedError",
+    "ModelRecommendation",
     "ModelRequest",
     "ModelRequestError",
     "ModelResponse",
     "ModelUnavailableError",
     "NoProviderError",
     "OpenAICompatibleProvider",
+    "ProviderDirectory",
     "ProviderService",
+    "ProviderSpec",
     "RetryPolicy",
     "StreamEvent",
+    "discover",
     "estimate_cost",
     "local_provider",
+    "missing_provider_guidance",
 ]

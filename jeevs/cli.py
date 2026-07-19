@@ -202,6 +202,86 @@ async def cmd_workflow(platform: JeevsPlatform, args: argparse.Namespace) -> int
     return 0
 
 
+async def cmd_providers(args: argparse.Namespace) -> int:
+    """Provider discovery/health/benchmark — no platform boot, no keys shown."""
+    from jeevs.providers import PROVIDER_CATALOG, discover
+
+    directory = discover()
+    action = args.action
+
+    if action == "list":
+        if not directory.configured:
+            print("No provider configured.\n")
+            print(directory.guidance())
+        for row in directory.describe():
+            marker = "*" if row["current"] else " "
+            print(f"{marker} {row['provider']:14} {row['display_name']:22} "
+                  f"model={row['model']}  {row['base_url']}")
+        for provider_id, reason in directory.skipped:
+            print(f"! {provider_id}: skipped — {reason}")
+        unconfigured = [
+            s for s in PROVIDER_CATALOG
+            if all(e.spec.provider_id != s.provider_id
+                   for e in directory.entries)
+        ]
+        if directory.configured and unconfigured:
+            print("\nnot configured: " + ", ".join(
+                f"{s.provider_id} ({s.env_var})" for s in unconfigured))
+        return 0
+
+    if action == "current":
+        current = directory.current_id()
+        if current is None:
+            print("No provider configured.\n")
+            print(directory.guidance())
+            return 1
+        entry = directory.get(current)
+        print(f"{current} — {entry.spec.display_name}, model {entry.model}")
+        print("failover chain: " + " -> ".join(directory.fallback_chain()))
+        return 0
+
+    if action in ("health", "benchmark"):
+        if not directory.configured:
+            print("No provider configured — nothing to probe.\n")
+            print(directory.guidance())
+            return 1
+        probes = await (
+            directory.benchmark(rounds=args.rounds) if action == "benchmark"
+            else directory.health_check(args.provider)
+        )
+        for probe in probes:
+            verdict = "OK  " if probe.ok else "FAIL"
+            print(f"{verdict} {probe.provider_id:14} {probe.model:32} "
+                  f"{probe.latency_ms:8.1f} ms  {probe.detail}")
+        return 0 if all(p.ok for p in probes) else 1
+
+    if action == "switch":
+        if not args.provider:
+            print("usage: jeevs providers switch <provider-id>")
+            return 2
+        try:
+            entry = directory.switch(args.provider)
+        except KeyError as exc:
+            print(exc)
+            return 1
+        print(f"active provider for this process: {entry.spec.provider_id} "
+              f"(model {entry.model})")
+        print(f"to persist across sessions: export "
+              f"JEEVS_PROVIDER={entry.spec.provider_id}")
+        return 0
+
+    # action == "auto"
+    directory.auto()
+    if args.policy:
+        directory.set_policy(args.policy)
+    print("automatic provider selection restored"
+          + (f" (policy: {args.policy})" if args.policy else "")
+          + "; unset JEEVS_PROVIDER to persist.")
+    print("order: " + " -> ".join(
+        e.spec.provider_id for e in directory.ordered()) or "none configured")
+    return 0
+
+
 async def cmd_update(platform: JeevsPlatform, args: argparse.Namespace) -> int:
     print("Jeevs never updates its knowledge or skills automatically.")
     print("Improvement proposals are produced by the intelligence pipeline")
@@ -254,10 +334,25 @@ def build_parser() -> argparse.ArgumentParser:
     skill.add_argument("action", choices=["list"], nargs="?", default="list")
     workflow = sub.add_parser("workflow", help="workflow operations")
     workflow.add_argument("action", choices=["list"], nargs="?", default="list")
+
+    providers = sub.add_parser(
+        "providers", help="AI provider discovery, health, and routing")
+    providers.add_argument(
+        "action", nargs="?", default="list",
+        choices=["list", "current", "health", "benchmark", "switch", "auto"])
+    providers.add_argument("provider", nargs="?", default="",
+                           help="provider id (for switch/health)")
+    providers.add_argument("--rounds", type=int, default=1,
+                           help="benchmark rounds per provider")
+    providers.add_argument("--policy", choices=["auto", "latency", "cost"],
+                           default="", help="ordering policy for 'auto'")
     return parser
 
 
 async def _run(args: argparse.Namespace) -> int:
+    if args.command == "providers":
+        # Provider discovery reads the environment only — no platform boot.
+        return await cmd_providers(args)
     platform = build_platform(args.state_dir, args.backend)
     await platform.start()
     try:
