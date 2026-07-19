@@ -15,12 +15,15 @@ from jeevs.observability.dashboard import (
     render_spans,
     render_timeline,
 )
+from jeevs.observability.prometheus import render_metrics, render_prometheus
 
 __all__ = [
     "ObservabilitySnapshot",
     "build_snapshot",
     "cost_analytics",
     "render_dashboard",
+    "render_metrics",
+    "render_prometheus",
     "render_spans",
     "render_timeline",
 ]
