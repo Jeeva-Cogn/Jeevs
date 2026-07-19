@@ -1,0 +1,38 @@
+{
+  "project": "expense-tracker",
+  "outcome": "completed",
+  "wall_seconds": 1.16,
+  "tokens_recorded": 12000,
+  "directives": 1,
+  "fix_rounds": 0,
+  "quality_confidence": 85.7,
+  "evidence_coverage": 0.857,
+  "reviews": {
+    "architecture": {
+      "passed": true,
+      "executed": true,
+      "summary": "1 page check(s), 0 problem(s)"
+    },
+    "documentation": {
+      "passed": true,
+      "executed": true,
+      "summary": "all required documents present"
+    },
+    "lint": {
+      "passed": true,
+      "executed": true,
+      "summary": "6 file(s) compiled cleanly"
+    },
+    "security": {
+      "passed": true,
+      "executed": true,
+      "summary": "6 file(s) scanned, no findings"
+    },
+    "tests": {
+      "passed": true,
+      "executed": true,
+      "summary": "`/usr/local/bin/python -m pytest tests -q -p no:cacheprovider` exited 0"
+    }
+  },
+  "signed_off": true
+}

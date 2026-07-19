@@ -34,3 +34,4 @@ certs/
 .vscode/
 *.swp
 .DS_Store
+validation/.runs/

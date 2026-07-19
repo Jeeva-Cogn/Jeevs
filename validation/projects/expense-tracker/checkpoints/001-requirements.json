@@ -1,0 +1,64 @@
+{
+  "checkpoint": "requirements",
+  "saved_at": "2026-07-19T12:47:28.019292+00:00",
+  "state": {
+    "request": "build an Expense Tracker",
+    "architecture_revisions": 0,
+    "prd": {
+      "project_name": "expense-tracker",
+      "request_statement": "build an Expense Tracker",
+      "summary": "build an Expense Tracker",
+      "product_requirements": [
+        {
+          "req_id": "R1",
+          "statement": "users can record an expense with amount, category, description, and date",
+          "category": "product"
+        },
+        {
+          "req_id": "R2",
+          "statement": "users can list expenses and filter them by category and by month",
+          "category": "product"
+        },
+        {
+          "req_id": "R3",
+          "statement": "users can see monthly totals and a per-category breakdown",
+          "category": "product"
+        },
+        {
+          "req_id": "R4",
+          "statement": "users can set a monthly budget and see when spending exceeds it",
+          "category": "product"
+        }
+      ],
+      "acceptance_criteria": [
+        "the expense tracker test suite passes",
+        "expenses round-trip through persistent storage",
+        "monthly totals and category breakdowns are computed correctly",
+        "budget overruns are reported"
+      ],
+      "technical_requirements": [
+        {
+          "req_id": "T1",
+          "statement": "persist expenses to a JSON file store",
+          "category": "technical"
+        },
+        {
+          "req_id": "T2",
+          "statement": "expose the operations through a command-line interface",
+          "category": "technical"
+        },
+        {
+          "req_id": "T3",
+          "statement": "provide a web page listing expenses with an entry form",
+          "category": "technical"
+        }
+      ],
+      "constraints": [
+        "python standard library only",
+        "no network access"
+      ],
+      "assumptions": [],
+      "risks": []
+    }
+  }
+}

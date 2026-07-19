@@ -1,0 +1,19 @@
+{"sequence": 1, "at": "2026-07-19T12:47:28.018226+00:00", "name": "delivery.received", "payload": {"statement": "build an Expense Tracker"}}
+{"sequence": 2, "at": "2026-07-19T12:47:28.018980+00:00", "name": "delivery.prd", "payload": {"requirements": 4, "acceptance_criteria": 4, "risks": 0}}
+{"sequence": 3, "at": "2026-07-19T12:47:28.019729+00:00", "name": "delivery.architecture_review", "payload": {"attempt": 1, "approved": true, "blocking": []}}
+{"sequence": 4, "at": "2026-07-19T12:47:28.021667+00:00", "name": "delivery.planned", "payload": {"work_items": 8}}
+{"sequence": 5, "at": "2026-07-19T12:47:28.025461+00:00", "name": "delivery.materialized", "payload": {"step_id": "module-domain", "artifacts": 2, "target": "src"}}
+{"sequence": 6, "at": "2026-07-19T12:47:28.025703+00:00", "name": "delivery.materialized", "payload": {"step_id": "module-storage", "artifacts": 1, "target": "src"}}
+{"sequence": 7, "at": "2026-07-19T12:47:28.025899+00:00", "name": "delivery.materialized", "payload": {"step_id": "module-api", "artifacts": 1, "target": "src"}}
+{"sequence": 8, "at": "2026-07-19T12:47:28.026100+00:00", "name": "delivery.materialized", "payload": {"step_id": "module-web", "artifacts": 1, "target": "src"}}
+{"sequence": 9, "at": "2026-07-19T12:47:28.026498+00:00", "name": "delivery.materialized", "payload": {"step_id": "assurance-security", "artifacts": 1, "target": "artifacts"}}
+{"sequence": 10, "at": "2026-07-19T12:47:28.026912+00:00", "name": "delivery.materialized", "payload": {"step_id": "assurance-tests", "artifacts": 2, "target": "src"}}
+{"sequence": 11, "at": "2026-07-19T12:47:28.027094+00:00", "name": "delivery.materialized", "payload": {"step_id": "assurance-docs", "artifacts": 1, "target": "src"}}
+{"sequence": 12, "at": "2026-07-19T12:47:28.027285+00:00", "name": "delivery.materialized", "payload": {"step_id": "assurance-review", "artifacts": 1, "target": "artifacts"}}
+{"sequence": 13, "at": "2026-07-19T12:47:28.194702+00:00", "name": "review.architecture", "payload": {"passed": true, "executed": true, "summary": "1 page check(s), 0 problem(s)"}}
+{"sequence": 14, "at": "2026-07-19T12:47:28.194849+00:00", "name": "review.documentation", "payload": {"passed": true, "executed": true, "summary": "all required documents present"}}
+{"sequence": 15, "at": "2026-07-19T12:47:28.198073+00:00", "name": "review.lint", "payload": {"passed": true, "executed": true, "summary": "6 file(s) compiled cleanly"}}
+{"sequence": 16, "at": "2026-07-19T12:47:28.199573+00:00", "name": "review.security", "payload": {"passed": true, "executed": true, "summary": "6 file(s) scanned, no findings"}}
+{"sequence": 17, "at": "2026-07-19T12:47:28.969033+00:00", "name": "review.tests", "payload": {"passed": true, "executed": true, "summary": "`/usr/local/bin/python -m pytest tests -q -p no:cacheprovider` exited 0"}}
+{"sequence": 18, "at": "2026-07-19T12:47:29.173904+00:00", "name": "delivery.packaged", "payload": {"deliverables": ["README.md", "ARCHITECTURE.md", "API.md", "DEPLOYMENT.md", "TEST_REPORT.md", "RELEASE_NOTES.md"], "quality_confidence": 85.7}}
+{"sequence": 19, "at": "2026-07-19T12:47:29.175191+00:00", "name": "delivery.completed", "payload": {"signed_off": true}}

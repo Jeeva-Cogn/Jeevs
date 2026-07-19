@@ -1,0 +1,49 @@
+{
+  "project": "expense-tracker",
+  "dimensions": [
+    {
+      "name": "requirement_coverage",
+      "score": 100.0,
+      "measured": true,
+      "basis": "7/7 requirement ids covered by design modules"
+    },
+    {
+      "name": "architecture_quality",
+      "score": 100.0,
+      "measured": true,
+      "basis": "design approved by Prime's review after 0 revision(s)"
+    },
+    {
+      "name": "code_quality",
+      "score": 100.0,
+      "measured": true,
+      "basis": "lint review: 6 file(s) compiled cleanly"
+    },
+    {
+      "name": "security",
+      "score": 100.0,
+      "measured": true,
+      "basis": "security review: 6 file(s) scanned, no findings"
+    },
+    {
+      "name": "performance",
+      "score": 0.0,
+      "measured": false,
+      "basis": "the performance review did not execute (no runner registered)"
+    },
+    {
+      "name": "documentation",
+      "score": 100.0,
+      "measured": true,
+      "basis": "documentation review: all required documents present"
+    },
+    {
+      "name": "test_quality",
+      "score": 100.0,
+      "measured": true,
+      "basis": "tests review: `/usr/local/bin/python -m pytest tests -q -p no:cacheprovider` exited 0"
+    }
+  ],
+  "confidence": 85.7,
+  "evidence_coverage": 0.857
+}

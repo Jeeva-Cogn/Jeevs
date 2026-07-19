@@ -1,0 +1,88 @@
+{
+  "statement": "Deliver expense-tracker: build an Expense Tracker",
+  "success_criteria": [
+    "the expense tracker test suite passes",
+    "expenses round-trip through persistent storage",
+    "monthly totals and category breakdowns are computed correctly",
+    "budget overruns are reported"
+  ],
+  "work_items": [
+    {
+      "item_id": "module-domain",
+      "description": "[specialist:python-domain-modeling-engineer] Implement the 'domain' module of expense-tracker: Business logic and invariants for: build an Expense Tracker | Requirements covered: R1: users can record an expense with amount, category, description, and date; R2: users can list expenses and filter them by category and by month; R3: users can see monthly totals and a per-category breakdown; R4: users can set a monthly budget and see when spending exceeds it; T2: expose the operations through a command-line interface | API contracts: GET /health (liveness probe); GET /items (list domain items); POST /items (create a domain item); PATCH /items/{id} (update a domain item); DELETE /items/{id} (delete a domain item) | Target paths: expense_tracker/domain.py",
+      "depends_on": [],
+      "gate": "code-change"
+    },
+    {
+      "item_id": "module-storage",
+      "description": "[specialist:data-model-architect] Implement the 'storage' module of expense-tracker: Persistence for the domain model. | Requirements covered: T1: persist expenses to a JSON file store | Schema: item(id: str \u2014 unique identifier, payload: json \u2014 domain item fields, created_at: timestamp, updated_at: timestamp) | Build on the outputs of: domain | Target paths: expense_tracker/storage.py",
+      "depends_on": [
+        "module-domain"
+      ],
+      "gate": "document"
+    },
+    {
+      "item_id": "module-api",
+      "description": "[specialist:python-domain-modeling-engineer] Implement the 'api' module of expense-tracker: HTTP API exposing the domain operations. | Requirements covered: none declared | API contracts: GET /health (liveness probe); GET /items (list domain items); POST /items (create a domain item); PATCH /items/{id} (update a domain item); DELETE /items/{id} (delete a domain item) | Build on the outputs of: domain, storage | Target paths: expense_tracker/api.py",
+      "depends_on": [
+        "module-domain",
+        "module-storage"
+      ],
+      "gate": "code-change"
+    },
+    {
+      "item_id": "module-web",
+      "description": "[specialist:web-design-systems-engineer] Implement the 'web' module of expense-tracker: Minimal web client over the API. | Requirements covered: T3: provide a web page listing expenses with an entry form | Build on the outputs of: api | Target paths: expense_tracker/web/index.html",
+      "depends_on": [
+        "module-api"
+      ],
+      "gate": "code-change"
+    },
+    {
+      "item_id": "assurance-security",
+      "description": "[specialist:threat-modeling-engineer] Security review of the implemented modules: threat-model the attack surface (input handling, authentication boundaries, data exposure) and record ranked findings with mitigations. Project: expense-tracker. Modules: domain, storage, api, web",
+      "depends_on": [
+        "module-domain",
+        "module-storage",
+        "module-api",
+        "module-web"
+      ],
+      "gate": "document"
+    },
+    {
+      "item_id": "assurance-tests",
+      "description": "[specialist:test-architecture-engineer] Design and implement the test suite covering every acceptance criterion of the PRD; each criterion maps to at least one test. Acceptance criteria: the expense tracker test suite passes; expenses round-trip through persistent storage; monthly totals and category breakdowns are computed correctly; budget overruns are reported",
+      "depends_on": [
+        "module-domain",
+        "module-storage",
+        "module-api",
+        "module-web"
+      ],
+      "gate": "code-change"
+    },
+    {
+      "item_id": "assurance-docs",
+      "description": "[specialist:technical-documentation-engineer] Write the project documentation for expense-tracker: README (purpose, setup, usage), API usage notes, and configuration reference \u2014 from the implemented modules, not from intention.",
+      "depends_on": [
+        "module-domain",
+        "module-storage",
+        "module-api",
+        "module-web"
+      ],
+      "gate": "document"
+    },
+    {
+      "item_id": "assurance-review",
+      "description": "[specialist:static-analysis-engineer] Final code review of the full implementation: correctness against the covered requirements, adherence to the reviewed architecture, and static-analysis findings with severities.",
+      "depends_on": [
+        "module-domain",
+        "module-storage",
+        "module-api",
+        "module-web",
+        "assurance-tests",
+        "assurance-security"
+      ],
+      "gate": "code-change"
+    }
+  ]
+}

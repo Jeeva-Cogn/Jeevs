@@ -1,0 +1,183 @@
+{
+  "checkpoint": "implementation",
+  "saved_at": "2026-07-19T12:47:28.193830+00:00",
+  "state": {
+    "request": "build an Expense Tracker",
+    "architecture_revisions": 0,
+    "prd": {
+      "project_name": "expense-tracker",
+      "request_statement": "build an Expense Tracker",
+      "summary": "build an Expense Tracker",
+      "product_requirements": [
+        {
+          "req_id": "R1",
+          "statement": "users can record an expense with amount, category, description, and date",
+          "category": "product"
+        },
+        {
+          "req_id": "R2",
+          "statement": "users can list expenses and filter them by category and by month",
+          "category": "product"
+        },
+        {
+          "req_id": "R3",
+          "statement": "users can see monthly totals and a per-category breakdown",
+          "category": "product"
+        },
+        {
+          "req_id": "R4",
+          "statement": "users can set a monthly budget and see when spending exceeds it",
+          "category": "product"
+        }
+      ],
+      "acceptance_criteria": [
+        "the expense tracker test suite passes",
+        "expenses round-trip through persistent storage",
+        "monthly totals and category breakdowns are computed correctly",
+        "budget overruns are reported"
+      ],
+      "technical_requirements": [
+        {
+          "req_id": "T1",
+          "statement": "persist expenses to a JSON file store",
+          "category": "technical"
+        },
+        {
+          "req_id": "T2",
+          "statement": "expose the operations through a command-line interface",
+          "category": "technical"
+        },
+        {
+          "req_id": "T3",
+          "statement": "provide a web page listing expenses with an entry form",
+          "category": "technical"
+        }
+      ],
+      "constraints": [
+        "python standard library only",
+        "no network access"
+      ],
+      "assumptions": [],
+      "risks": []
+    },
+    "design": {
+      "project_name": "expense-tracker",
+      "system_design": "build an Expense Tracker\n\nConventional layered architecture: a domain core with no IO, a storage layer persisting the domain model, an API layer exposing domain operations over HTTP, and a minimal web client consuming the API.",
+      "modules": [
+        {
+          "name": "domain",
+          "purpose": "Business logic and invariants for: build an Expense Tracker",
+          "lane": "backend",
+          "depends_on": [],
+          "covers": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "T2"
+          ]
+        },
+        {
+          "name": "storage",
+          "purpose": "Persistence for the domain model.",
+          "lane": "database",
+          "depends_on": [
+            "domain"
+          ],
+          "covers": [
+            "T1"
+          ]
+        },
+        {
+          "name": "api",
+          "purpose": "HTTP API exposing the domain operations.",
+          "lane": "backend",
+          "depends_on": [
+            "domain",
+            "storage"
+          ],
+          "covers": []
+        },
+        {
+          "name": "web",
+          "purpose": "Minimal web client over the API.",
+          "lane": "frontend",
+          "depends_on": [
+            "api"
+          ],
+          "covers": [
+            "T3"
+          ]
+        }
+      ],
+      "api_contracts": [
+        {
+          "method": "GET",
+          "path": "/health",
+          "purpose": "liveness probe"
+        },
+        {
+          "method": "GET",
+          "path": "/items",
+          "purpose": "list domain items"
+        },
+        {
+          "method": "POST",
+          "path": "/items",
+          "purpose": "create a domain item"
+        },
+        {
+          "method": "PATCH",
+          "path": "/items/{id}",
+          "purpose": "update a domain item"
+        },
+        {
+          "method": "DELETE",
+          "path": "/items/{id}",
+          "purpose": "delete a domain item"
+        }
+      ],
+      "database_schema": [
+        {
+          "name": "item",
+          "fields": [
+            "id: str \u2014 unique identifier",
+            "payload: json \u2014 domain item fields",
+            "created_at: timestamp",
+            "updated_at: timestamp"
+          ],
+          "notes": "Generic store entity; refine per domain in revision."
+        }
+      ],
+      "folder_structure": [
+        "expense_tracker/domain.py",
+        "expense_tracker/storage.py",
+        "expense_tracker/api.py",
+        "expense_tracker/web/index.html",
+        "tests/test_expense_tracker.py",
+        "README.md"
+      ],
+      "deployment_plan": [
+        "Package the application with its dependency manifest.",
+        "Run the test suite; deployment proceeds only from a green build.",
+        "Serve the API behind a process manager or container runtime.",
+        "Serve the web client as static files from the same origin."
+      ],
+      "notes": [
+        "Derived by ConventionArchitect: layered monolith convention applied to the PRD; endpoints and schema are conventional CRUD over one item entity."
+      ]
+    },
+    "reports": [
+      {
+        "outcome": "completed",
+        "statement": "Deliver expense-tracker: build an Expense Tracker",
+        "summary": "objective achieved: 8/8 steps succeeded, all success criteria verified",
+        "actual_tokens": 12000,
+        "models": [
+          "claude-fable-5",
+          "claude-sonnet-5"
+        ]
+      }
+    ]
+  }
+}
