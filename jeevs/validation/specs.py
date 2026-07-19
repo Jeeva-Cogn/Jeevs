@@ -96,6 +96,42 @@ LEVEL_3: tuple[ProjectSpec, ...] = (
           ["coordination completes graph", "has tests"]),
 )
 
+# The operator's real priority projects (Phase-3 delivery queue). These are
+# data for the existing harness, not new framework — Prime is asked to deliver
+# them, and each run is recorded honestly.
+OPERATOR_PROJECTS: tuple[ProjectSpec, ...] = (
+    _spec("expense-tracker", 1, "The operator's expense tracker",
+          ["add/categorize expenses", "monthly + category totals", "export"],
+          ["totals reconcile", "export works", "has tests"]),
+    _spec("careeros", 3, "CareerOS — a career operating system",
+          ["profiles", "goals + milestones", "opportunity matching"],
+          ["matching ranks opportunities", "milestones track", "has tests"]),
+    _spec("credit-society", 2, "Credit society enhancements",
+          ["member accounts", "loans + interest", "statements"],
+          ["interest computes correctly", "statements balance", "has tests"]),
+    _spec("job-portal", 3, "The operator's job portal",
+          ["listings", "applications", "employer + seeker views"],
+          ["apply flow works", "search returns matches", "has tests"]),
+    _spec("personal-portfolio", 1, "A personal portfolio site",
+          ["projects", "about", "contact"],
+          ["responsive", "contact submits", "has tests"]),
+    _spec("operator-crm", 2, "The operator's CRM",
+          ["contacts", "pipeline", "activity log"],
+          ["pipeline stages work", "has tests"]),
+    _spec("inventory-system", 2, "An inventory system",
+          ["stock", "reorder points", "reporting"],
+          ["reorder alerts fire", "reports are correct", "has tests"]),
+    _spec("ai-research-assistant", 3, "An AI research assistant",
+          ["ingest", "summarize", "cite"],
+          ["citations resolve", "has tests"]),
+    _spec("developer-dashboard", 2, "A developer dashboard",
+          ["repo health", "CI status", "metrics"],
+          ["metrics render", "has tests"]),
+    _spec("internal-jeevs-tools", 2, "Internal Jeevs tooling",
+          ["audit runner", "delivery reports", "operator utilities"],
+          ["reports generate", "has tests"]),
+)
+
 ALL_SPECS: tuple[ProjectSpec, ...] = LEVEL_1 + LEVEL_2 + LEVEL_3
 
 

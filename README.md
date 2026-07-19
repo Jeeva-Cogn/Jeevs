@@ -2,7 +2,7 @@
 
 ![release](https://img.shields.io/badge/release-v1.0.0--rc1-blue)
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
-![tests](https://img.shields.io/badge/tests-1039%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-1046%20passing-brightgreen)
 ![certification](https://img.shields.io/badge/certification-GO-brightgreen)
 ![license](https://img.shields.io/badge/license-Proprietary-lightgrey)
 

@@ -10,6 +10,11 @@ never auto-modified).
     python -m jeevs.validation --level 1
 """
 
+from jeevs.validation.audit import (
+    AuditArea,
+    AuditReport,
+    run_platform_audit,
+)
 from jeevs.validation.harness import (
     QUALITATIVE_METRICS,
     DeliveryRecord,
@@ -26,6 +31,7 @@ from jeevs.validation.specs import (
     LEVEL_1,
     LEVEL_2,
     LEVEL_3,
+    OPERATOR_PROJECTS,
     ProjectSpec,
     spec_by_name,
     specs_for_level,
@@ -33,17 +39,21 @@ from jeevs.validation.specs import (
 
 __all__ = [
     "ALL_SPECS",
+    "AuditArea",
+    "AuditReport",
     "BenchmarkHistory",
     "DeliveryRecord",
     "ImprovementReport",
     "LEVEL_1",
     "LEVEL_2",
     "LEVEL_3",
+    "OPERATOR_PROJECTS",
     "QUALITATIVE_METRICS",
     "REPORT_KINDS",
     "ProjectSpec",
     "generate_reports",
     "run_delivery",
+    "run_platform_audit",
     "spec_by_name",
     "specs_for_level",
 ]
