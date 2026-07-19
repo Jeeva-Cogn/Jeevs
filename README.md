@@ -2,7 +2,7 @@
 
 ![release](https://img.shields.io/badge/release-v1.0.0--rc1-blue)
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
-![tests](https://img.shields.io/badge/tests-1046%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-1096%20passing-brightgreen)
 ![certification](https://img.shields.io/badge/certification-GO-brightgreen)
 ![license](https://img.shields.io/badge/license-Proprietary-lightgrey)
 
@@ -211,3 +211,27 @@ documented there and validated at boot. Runtime state is written under
     granted solely on enumerated, verified checks. Composes Prime's public
     API; no frozen contract touched. Demo: `python -m examples.delivery_todo`.
     1046 passing tests.
+13. **Platform expansion — complete** — ten expansions composed onto the
+    frozen architecture
+    ([`docs/enhancements/platform-expansion.md`](docs/enhancements/platform-expansion.md)):
+    the **knowledge platform** (`jeevs.knowledge` — concrete cited index,
+    incremental/version-aware ingestion from markdown/repos-via-ContextPack/
+    workspaces/OpenAPI/PDF-seam, cross-reference graph, freshness, context
+    bridge), the **unified tool framework** (`jeevs.tools` — capabilities,
+    permissions, auth, health, logging, retry, timeouts over existing
+    providers/clients; 25-service adapter catalog; honest local **browser
+    automation** with delivery-review integration), **multi-project
+    management** (`ProjectPortfolio` — isolation + deliberate knowledge
+    sharing), **autonomous background execution**
+    (`BackgroundDeliveryService` over the frozen queue/scheduler — queued,
+    scheduled, retried, notified, timeline-recorded), **delivery
+    benchmarking** (`score_delivery` — evidence-weighted Engineering
+    Quality Report on every delivery), the **learning system**
+    (`DeliveryLearning` — Engineering/Prompt/Architecture Improvement
+    Reports through the operator-gated pipeline), the **Command Center**
+    (`jeevs.observability` — live panels, disconnected components
+    disclosed), the **typed plugin platform** (`ExtensionHub` — nine
+    validated extension kinds, hot load/unload), and the **mobile
+    companion surface** (`CompanionFeed` — event-bus notifications, real
+    approvals, push seam). 1096 passing tests; ruff clean; new code
+    strict-mypy clean.

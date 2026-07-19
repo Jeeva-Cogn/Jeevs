@@ -14,6 +14,11 @@ See ``docs/architecture/intelligence-and-plugins.md``.
 
 from jeevs.intelligence.analytics import AnalyticsEngine
 from jeevs.intelligence.collector import IntelligenceCollector
+from jeevs.intelligence.delivery_insights import (
+    DeliveryLearning,
+    DeliveryObservation,
+    ImprovementReport,
+)
 from jeevs.intelligence.improvement import (
     ImprovementCase,
     ImprovementPipeline,
@@ -39,9 +44,12 @@ __all__ = [
     "AnalyticsEngine",
     "BudgetKind",
     "BudgetReading",
+    "DeliveryLearning",
+    "DeliveryObservation",
     "DirectiveObservation",
     "ImprovementCase",
     "ImprovementPipeline",
+    "ImprovementReport",
     "ImprovementState",
     "ImprovementStateError",
     "IntelligenceCollector",

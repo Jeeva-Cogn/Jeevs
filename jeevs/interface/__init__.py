@@ -12,6 +12,12 @@ web and desktop clients render the same session data over the existing API and
 SSE stream. Prime's behaviour is unchanged — this layer only presents it.
 """
 
+from jeevs.interface.companion import (
+    CompanionFeed,
+    FeedItem,
+    PushChannel,
+    RecordingPushChannel,
+)
 from jeevs.interface.launcher import LaunchedPrime, launch_prime
 from jeevs.interface.personality import (
     GREETING,
@@ -61,9 +67,13 @@ __all__ = [
     "GREETING",
     "PRIME_NAME",
     "PRIME_ROLE",
+    "CompanionFeed",
     "EngineStatus",
+    "FeedItem",
     "LaunchedPrime",
     "PhraseWakeDetector",
+    "PushChannel",
+    "RecordingPushChannel",
     "PrimeSession",
     "Pyttsx3TextToSpeech",
     "RecordingTextToSpeech",

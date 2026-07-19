@@ -6,6 +6,51 @@ Changelog and the project adheres to Semantic Versioning.
 ## Unreleased
 
 ### Added
+- Platform expansion — ten additive expansions composed onto the frozen
+  architecture ([`docs/enhancements/platform-expansion.md`](docs/enhancements/platform-expansion.md)):
+  - Knowledge platform (`jeevs.knowledge.platform` / `.sources`): the first
+    concrete `KnowledgeIndex` implementation (honest lexical scoring),
+    incremental + version-aware ingestion with citations and source
+    attribution, project scoping with deliberate sharing, cross-reference
+    graph, freshness tracking; sources: markdown trees, repositories via
+    ContextPack (selection + secret redaction inherited), delivery
+    workspaces, OpenAPI/Swagger, PDFs via injected extractor; a
+    `ContextSource` bridge into the context engine.
+  - Unified tool framework (`jeevs.tools`): `ToolAdapter` with declared
+    capabilities, permissions, auth state, health, event-bus logging,
+    bounded retry, and timeouts; `ToolRegistry` auto-selection; adapters
+    over existing plugin providers and cloud clients; a declared
+    25-service integration catalog with honest unconfigured states.
+  - Browser automation (`jeevs.tools.browser`): a driver protocol, a real
+    dependency-free local-HTML automaton (navigation, forms, clicks,
+    downloads, DOM, honest text snapshots), delivery-review integration
+    (`PageCheckRunner`), and an honest optional-Playwright loader.
+  - Multi-project management (`jeevs.delivery.portfolio`): isolated
+    workspaces/rosters/knowledge scopes per project, delivery history with
+    quality confidence, explicit knowledge sharing.
+  - Background execution (`jeevs.delivery.background`): queued and
+    scheduled deliveries over the frozen distributed queue/scheduler, with
+    checkpoint-recovery resume jobs, retries, notifications, and full
+    timeline visibility.
+  - Delivery benchmarking (`jeevs.delivery.quality_report`):
+    evidence-weighted Engineering Quality Report on every delivery
+    (unmeasured dimensions disclosed, never inflated), written into the
+    workspace and carried on `DeliveryReport.quality`.
+  - Learning system (`jeevs.intelligence.delivery_insights`): delivery
+    observations aggregated into Engineering/Prompt/Architecture
+    Improvement Reports; proposals travel the existing operator-gated
+    improvement pipeline — nothing self-applies.
+  - Command Center (`jeevs.observability.command_center`): one live view
+    over Prime, projects, background jobs, knowledge, tools, and learning;
+    disconnected panels disclosed.
+  - Typed plugin platform (`jeevs.plugins.extensions`): nine validated
+    extension kinds with version/permission/dependency/compatibility/
+    documentation checks and dependent-safe hot unload.
+  - Mobile companion surface (`jeevs.interface.companion`): event-bus
+    notification feed, truthful push seam, Prime's real approval surface,
+    project status snapshot; client design in
+    [`docs/enhancements/mobile-companion.md`](docs/enhancements/mobile-companion.md).
+  - 50 new tests (suite: 1096); ruff clean; new modules strict-mypy clean.
 - Autonomous delivery layer (`jeevs.delivery`,
   [`docs/subsystems/delivery.md`](docs/subsystems/delivery.md)): Prime runs a
   product request end to end — requirements engine (PRD or clarification

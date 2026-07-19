@@ -55,6 +55,11 @@ from jeevs.delivery.architecture import (
     ReviewFinding,
     render_design_markdown,
 )
+from jeevs.delivery.background import (
+    BackgroundDeliveryService,
+    BackgroundJobError,
+    JobOutcome,
+)
 from jeevs.delivery.deliverables import (
     DeliverableBundle,
     ReportDigest,
@@ -68,11 +73,23 @@ from jeevs.delivery.director import (
     DeliverySignOff,
 )
 from jeevs.delivery.planning import DeliveryPlanner, DeliveryPlanningError, LaneRoster
+from jeevs.delivery.portfolio import (
+    DeliveryHistoryEntry,
+    PortfolioError,
+    ProjectPortfolio,
+    ProjectRecord,
+)
 from jeevs.delivery.progress import (
     TERMINAL_DELIVERY_PHASES,
     DeliveryPhase,
     ProgressReporter,
     step_labels_for_lanes,
+)
+from jeevs.delivery.quality_report import (
+    EngineeringQualityReport,
+    QualityDimension,
+    render_quality_markdown,
+    score_delivery,
 )
 from jeevs.delivery.requirements import (
     CognitiveRequirementsAnalyst,
@@ -107,6 +124,8 @@ __all__ = [
     "ArchitectureOutcome",
     "ArchitectureReview",
     "ArchitectureReviewer",
+    "BackgroundDeliveryService",
+    "BackgroundJobError",
     "CognitiveArchitect",
     "CognitiveRequirementsAnalyst",
     "CommandReviewRunner",
@@ -114,6 +133,7 @@ __all__ = [
     "DeliverableBundle",
     "DeliveryDirector",
     "DeliveryError",
+    "DeliveryHistoryEntry",
     "DeliveryOutcome",
     "DeliveryPhase",
     "DeliveryPlanner",
@@ -121,15 +141,21 @@ __all__ = [
     "DeliveryReport",
     "DeliverySignOff",
     "DocumentationPresenceRunner",
+    "EngineeringQualityReport",
     "EntitySpec",
+    "JobOutcome",
     "Lane",
     "LaneRoster",
     "ModuleSpec",
+    "PortfolioError",
     "ProductRequest",
     "ProductRequirements",
     "ProgressReporter",
+    "ProjectPortfolio",
+    "ProjectRecord",
     "ProjectWorkspace",
     "PythonSyntaxLintRunner",
+    "QualityDimension",
     "ReportDigest",
     "Requirement",
     "RequirementsAnalyst",
@@ -147,5 +173,7 @@ __all__ = [
     "WorkspaceError",
     "assemble_deliverables",
     "render_design_markdown",
+    "render_quality_markdown",
+    "score_delivery",
     "step_labels_for_lanes",
 ]

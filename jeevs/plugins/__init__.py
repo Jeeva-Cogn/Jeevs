@@ -8,6 +8,14 @@ See ``docs/subsystems/plugin-system.md`` and
 ``docs/architecture/intelligence-and-plugins.md``.
 """
 
+from jeevs.plugins.extensions import (
+    PLATFORM_VERSION,
+    ExtensionError,
+    ExtensionHub,
+    ExtensionKind,
+    ExtensionManifest,
+    LoadedExtension,
+)
 from jeevs.plugins.health import HealthTracker, PluginHealth
 from jeevs.plugins.interfaces import PROVIDER_INTERFACES, ProviderResult
 from jeevs.plugins.providers import (
@@ -32,9 +40,15 @@ from jeevs.plugins.system import (
 )
 
 __all__ = [
+    "PLATFORM_VERSION",
     "PROVIDER_INTERFACES",
     "Capability",
     "DockerCli",
+    "ExtensionError",
+    "ExtensionHub",
+    "ExtensionKind",
+    "ExtensionManifest",
+    "LoadedExtension",
     "HealthTracker",
     "LocalArtifactStore",
     "LocalGit",

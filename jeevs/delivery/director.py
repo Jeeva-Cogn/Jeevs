@@ -59,6 +59,11 @@ from jeevs.delivery.progress import (
     ProgressReporter,
     step_labels_for_lanes,
 )
+from jeevs.delivery.quality_report import (
+    EngineeringQualityReport,
+    render_quality_markdown,
+    score_delivery,
+)
 from jeevs.delivery.requirements import (
     ProductRequest,
     ProductRequirements,
@@ -121,6 +126,7 @@ class DeliveryReport:
     review: ReviewReport | None = None
     deliverables: DeliverableBundle | None = None
     sign_off: DeliverySignOff | None = None
+    quality: EngineeringQualityReport | None = None
     clarifications: tuple[str, ...] = ()
     failure_reason: str = ""
 
@@ -200,8 +206,12 @@ class DeliveryDirector:
         design: ArchitectureDesign | None = None
         digests: list[ReportDigest] = []
         review_report: ReviewReport | None = None
+        architecture_revisions = 0
 
         if restored:
+            architecture_revisions = int(
+                restored.get("architecture_revisions", 0)
+            )
             if "prd" in restored:
                 prd = ProductRequirements.from_dict(restored["prd"])
             if "design" in restored:
@@ -212,7 +222,10 @@ class DeliveryDirector:
                 review_report = ReviewReport.from_dict(restored["review"])
 
         def state() -> dict[str, Any]:
-            snapshot: dict[str, Any] = {"request": request.statement}
+            snapshot: dict[str, Any] = {
+                "request": request.statement,
+                "architecture_revisions": architecture_revisions,
+            }
             if prd is not None:
                 snapshot["prd"] = prd.as_dict()
             if design is not None:
@@ -311,6 +324,7 @@ class DeliveryDirector:
                 })
                 if review.approved:
                     approved = True
+                    architecture_revisions = attempt
                     break
                 feedback = review.feedback()
                 workspace.log("architecture review rejected: "
@@ -422,7 +436,15 @@ class DeliveryDirector:
             workspace.save_checkpoint("self_review", state())
             phases_done.append("self_review")
 
-        # 6. Documentation, packaging, sign-off.
+        # 6. Documentation, packaging, quality benchmark, sign-off.
+        quality = score_delivery(
+            prd, design, tuple(digests), review_report,
+            architecture_revisions=architecture_revisions,
+        )
+        workspace.write_json_artifact("quality-report.json", quality.as_dict())
+        (workspace.root / "QUALITY_REPORT.md").write_text(
+            render_quality_markdown(quality), encoding="utf-8"
+        )
         if "packaging" not in phases_done:
             self.progress.phase(DeliveryPhase.DOCUMENTATION)
             bundle = assemble_deliverables(
@@ -435,6 +457,7 @@ class DeliveryDirector:
             )
             workspace.record("delivery.packaged", {
                 "deliverables": [str(p.name) for p in bundle.paths()],
+                "quality_confidence": round(quality.confidence, 1),
             })
             workspace.save_checkpoint("packaging", state())
             phases_done.append("packaging")
@@ -459,6 +482,7 @@ class DeliveryDirector:
             review=review_report,
             deliverables=bundle,
             sign_off=sign_off,
+            quality=quality,
         )
 
     # -- execution helpers ----------------------------------------------------
