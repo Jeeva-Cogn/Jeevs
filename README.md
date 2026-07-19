@@ -2,7 +2,7 @@
 
 ![release](https://img.shields.io/badge/release-v1.0.0--rc1-blue)
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
-![tests](https://img.shields.io/badge/tests-1007%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-1046%20passing-brightgreen)
 ![certification](https://img.shields.io/badge/certification-GO-brightgreen)
 ![license](https://img.shields.io/badge/license-Proprietary-lightgrey)
 
@@ -194,3 +194,20 @@ documented there and validated at boot. Runtime state is written under
     core (memory, skills, planning) was kept unchanged; only genuine gaps were
     enhanced. No frozen contract touched; no API/CLI/SDK change. 967+ passing
     tests.
+12. **Autonomous delivery — complete** — Prime as a complete software
+    engineering lead (`jeevs.delivery`,
+    [`docs/subsystems/delivery.md`](docs/subsystems/delivery.md)): a product
+    request ("build a modern Todo application") runs the full lifecycle —
+    requirements engine (PRD with acceptance criteria, constraints,
+    assumptions, risks), architecture mode (design + Prime's deterministic
+    review before implementation), planning compiled onto the organization's
+    real specialists, implementation through `Prime.handle()` unchanged,
+    self-review (lint/security/docs floors plus real-command runners) with
+    fix rounds dispatched back through Prime, a durable per-project workspace
+    (artifacts, logs, timeline, checkpoints, phase-level resume, honest git
+    commits), live phase narration, assembled deliverables (README,
+    architecture with generated mermaid diagram, API docs, deployment guide,
+    test report, release notes — from recorded state only), and a sign-off
+    granted solely on enumerated, verified checks. Composes Prime's public
+    API; no frozen contract touched. Demo: `python -m examples.delivery_todo`.
+    1046 passing tests.

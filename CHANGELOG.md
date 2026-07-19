@@ -3,6 +3,27 @@
 All notable changes to Jeevs are documented here. The format follows Keep a
 Changelog and the project adheres to Semantic Versioning.
 
+## Unreleased
+
+### Added
+- Autonomous delivery layer (`jeevs.delivery`,
+  [`docs/subsystems/delivery.md`](docs/subsystems/delivery.md)): Prime runs a
+  product request end to end — requirements engine (PRD or clarification
+  questions; deterministic floor + model-backed analyst behind one seam),
+  architecture mode (design with modules/API contracts/schema/folders/
+  deployment plan, reviewed deterministically by Prime and revised until
+  approved), delivery planning compiled onto the organization's specialists
+  via `work_item_for`, implementation through the unchanged `Prime.handle()`
+  pipeline, self-review of the real workspace (syntax lint, named-pattern
+  security scan, documentation presence, arbitrary real commands) with fix
+  objectives dispatched back through Prime, per-project workspaces with
+  artifacts/logs/timeline/checkpoints and phase-level resume, live phase
+  narration from the real event bus, deliverable assembly from recorded
+  state (README, ARCHITECTURE.md with generated mermaid diagram, API.md,
+  DEPLOYMENT.md, TEST_REPORT.md, RELEASE_NOTES.md), and a delivery sign-off
+  granted only on enumerated verified checks. Keyless end-to-end demo:
+  `python -m examples.delivery_todo`. 39 new tests (suite: 1046).
+
 ## 1.0.0-rc1 — 2026-07-18
 
 First v1.0 release candidate. The architecture (Phases 1–6) is complete and
