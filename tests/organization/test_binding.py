@@ -11,7 +11,6 @@ from pathlib import Path
 import pytest
 
 from jeevs.organization import (
-    ImplementationMissingError,
     ImplementationRegistry,
     OrganizationRegistry,
     SpecialistRoutingError,
@@ -24,7 +23,6 @@ from jeevs.organization import (
 from jeevs.prime import DirectiveOutcome, Objective, Prime, PrimeServices
 from jeevs.quality import QualityGate
 from jeevs.routing import TaskClass
-
 from tests.conftest import LedgerVerifier, RequireEvidenceCriterion, make_config
 
 

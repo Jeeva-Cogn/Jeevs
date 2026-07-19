@@ -12,7 +12,7 @@ step scope and rolls up; exhaustion at any level stops work at that level.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import StrEnum
 
 

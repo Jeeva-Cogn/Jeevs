@@ -316,7 +316,8 @@ class SkillLibrary:
                 if conflict == skill_id:
                     problems.append(f"{skill_id}: conflicts with itself")
             # Compatibility keys must be declared technologies.
-            tech_names = {t.split(">=")[0].split("==")[0].strip() for t in package.meta.technologies}
+            tech_names = {t.split(">=")[0].split("==")[0].strip()
+                          for t in package.meta.technologies}
             for tech in package.meta.compatibility:
                 if tech not in tech_names:
                     problems.append(
@@ -383,7 +384,8 @@ class SkillLibrary:
         results = []
         for package in self.active():
             if technology is not None and not any(
-                t == technology or t.startswith(f"{technology}>=") or t.startswith(f"{technology}==")
+                t == technology or t.startswith(f"{technology}>=")
+                or t.startswith(f"{technology}==")
                 for t in package.meta.technologies
             ):
                 continue

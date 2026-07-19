@@ -4,12 +4,10 @@ import pytest
 
 from jeevs.agents import AssemblyError, build_implementations, validate_assembly
 from jeevs.agents.capabilities import CapabilityKit
-from jeevs.organization import bind_to_prime, load_organization, work_item_for
+from jeevs.organization import bind_to_prime, work_item_for
 from jeevs.prime import DirectiveOutcome, Objective, Prime, PrimeServices
 from jeevs.quality import QualityGate
-from jeevs.skills import load_library
-
-from tests.agents.conftest import FakeCognition, make_kit
+from tests.agents.conftest import make_kit
 from tests.conftest import LedgerVerifier, RequireEvidenceCriterion, make_config
 
 

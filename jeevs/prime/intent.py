@@ -10,7 +10,7 @@ requirement produces a clarification question, never an invention.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import IntEnum, StrEnum
 
 from jeevs.governance import RiskLevel

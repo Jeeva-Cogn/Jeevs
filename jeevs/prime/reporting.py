@@ -185,7 +185,8 @@ class ReportBuilder:
         done = sum(1 for s in run.steps.values() if s.status is StepStatus.SUCCEEDED)
         total = len(run.steps)
         if outcome is DirectiveOutcome.COMPLETED:
-            return f"objective achieved: {done}/{total} steps succeeded, all success criteria verified"
+            return (f"objective achieved: {done}/{total} steps succeeded, "
+                    "all success criteria verified")
         return f"objective not achieved: {done}/{total} steps succeeded; {directive.failure_reason}"
 
 

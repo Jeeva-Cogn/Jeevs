@@ -9,10 +9,8 @@ from jeevs.prime import (
     IntentKind,
     Objective,
     StructuredAdvisor,
-    WorkItem,
 )
 from jeevs.routing import TaskClass
-
 from tests.conftest import item, objective
 
 

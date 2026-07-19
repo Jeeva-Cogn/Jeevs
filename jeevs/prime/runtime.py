@@ -46,6 +46,7 @@ from jeevs.prime.coordinators import (
 )
 from jeevs.prime.decision import DecisionEngine, DecisionSignals
 from jeevs.prime.escalation import Escalation, EscalationCoordinator, EscalationKind
+from jeevs.prime.intent import Objective
 from jeevs.prime.orchestration import (
     OrchestrationEngine,
     OrchestrationError,
@@ -58,7 +59,6 @@ from jeevs.prime.reporting import (
     ReportBuilder,
 )
 from jeevs.prime.state import Directive, DirectivePhase
-from jeevs.prime.intent import Objective
 from jeevs.quality import GateRegistry
 from jeevs.routing import ModelRouter
 from jeevs.tokens import TokenBudget, TokenLedger

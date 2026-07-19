@@ -3,6 +3,7 @@
 import pytest
 
 from jeevs.memory import InMemoryMemoryStore, MemoryKind, MemoryQuery, MemoryRecord
+from jeevs.routing import TaskClass
 from jeevs.workflow import (
     InMemoryRunStore,
     RunStatus,
@@ -11,7 +12,6 @@ from jeevs.workflow import (
     WorkflowRun,
     WorkflowSpec,
 )
-from jeevs.routing import TaskClass
 
 
 def record(subject: str, content: str, *, kind: MemoryKind = MemoryKind.EPISODIC,

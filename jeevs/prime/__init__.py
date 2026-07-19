@@ -55,10 +55,10 @@ from jeevs.prime.runtime import (
     PrimeServices,
 )
 from jeevs.prime.state import (
+    TERMINAL_PHASES,
     Directive,
     DirectivePhase,
     InvalidTransitionError,
-    TERMINAL_PHASES,
 )
 
 __all__ = [

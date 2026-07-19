@@ -18,6 +18,7 @@ Delivery semantics:
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import inspect
 import logging
 from collections import defaultdict
@@ -61,10 +62,9 @@ class EventBus:
         self._subscribers[pattern].append(subscriber)
 
         def unsubscribe() -> None:
-            try:
+            # Unsubscribing twice is harmless: already removed is fine.
+            with contextlib.suppress(ValueError):
                 self._subscribers[pattern].remove(subscriber)
-            except ValueError:
-                pass  # already removed; unsubscribing twice is harmless
 
         return unsubscribe
 

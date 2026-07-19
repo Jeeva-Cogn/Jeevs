@@ -1,7 +1,6 @@
 """Engineering reports: content fidelity and markdown rendering."""
 
 from jeevs.prime import DirectiveOutcome, Prime, render_markdown
-
 from tests.conftest import ScriptedExecutor, item, objective
 
 

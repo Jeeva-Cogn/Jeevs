@@ -18,7 +18,7 @@ a health observation — never a crashed specialist process.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from jeevs.agents.capabilities import CAPABILITY_INTERFACES, CapabilityKit, ToolRun

@@ -9,7 +9,6 @@ coordinator — one seam per subsystem keeps the integration auditable.
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
 
 from jeevs.config import JeevsConfig
 from jeevs.context import (

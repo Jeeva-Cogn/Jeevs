@@ -145,7 +145,8 @@ class PlanningEngine:
         context = item.expected_context_tokens or self._config.prime.default_step_context_tokens
         output = item.expected_output_tokens or self._config.prime.default_step_output_tokens
 
-        envelope = self._config.context.max_context_tokens - self._config.context.reserved_output_tokens
+        context_cfg = self._config.context
+        envelope = context_cfg.max_context_tokens - context_cfg.reserved_output_tokens
         if context > envelope:
             raise PlanningError(
                 f"work item {item.item_id!r} expects {context} context tokens; the "

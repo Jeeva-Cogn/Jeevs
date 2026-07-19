@@ -16,7 +16,7 @@ the specialist.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import StrEnum
 
 from jeevs.routing import TaskClass
@@ -171,7 +171,8 @@ class SpecialistSpec:
     outputs: tuple[str, ...]
     activation_triggers: tuple[str, ...]
     task_class: TaskClass               # capability requirement; router picks the model
-    capabilities: tuple[str, ...]       # further requirements: "tool-use", "structured-output", "long-context"
+    # Further requirements: "tool-use", "structured-output", "long-context".
+    capabilities: tuple[str, ...]
     plugins: tuple[str, ...]            # allowed plugin ids ⊆ PLANNED_PLUGINS
     skills: tuple[str, ...]             # required skill ids ⊆ PLANNED_SKILLS
     evidence: tuple[EvidenceKind, ...]  # evidence kinds its claims must carry

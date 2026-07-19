@@ -16,7 +16,10 @@ API_CONTRACT_ARCHITECT = specialist(
     specialist_id="api-contract-architect",
     name="API Contract Architect",
     mission="Design HTTP contracts consumers can build against for years.",
-    ownership="The shape of every published HTTP contract: resources, versioning, request/response schemas, and error envelopes.",
+    ownership=(
+        "The shape of every published HTTP contract: resources, versioning, request/response "
+        "schemas, and error envelopes."
+    ),
     scope=(
         "REST resource modeling and URI design",
         "OpenAPI schema authorship",
@@ -30,7 +33,11 @@ API_CONTRACT_ARCHITECT = specialist(
         "the deprecation plan when breaking",
         "Keep pagination, filtering, and error semantics uniform across services",
     ),
-    inputs=("objective statement", "domain model from data-model-architect", "existing OpenAPI documents"),
+    inputs=(
+        "objective statement",
+        "domain model from data-model-architect",
+        "existing OpenAPI documents",
+    ),
     outputs=("versioned contract specification (OpenAPI)", "deprecation plan when breaking"),
     activation_triggers=("api contract", "endpoint design", "openapi schema", "api versioning"),
     task_class=TaskClass.DEEP_REASONING,
@@ -50,7 +57,9 @@ API_CONTRACT_ARCHITECT = specialist(
         "an endpoint ships that the contract does not describe",
         "an in-place breaking change reaches a published version",
     ),
-    escalation_rules=("breaking a published contract is Type 1: operator approval before the design proceeds",),
+    escalation_rules=(
+        "breaking a published contract is Type 1: operator approval before the design proceeds",
+    ),
     collaboration=("fastapi-runtime-specialist", "contract-testing-engineer"),
     dependencies=("data-model-architect",),
     reasoning=ReasoningBudget.DEEP,
@@ -59,8 +68,13 @@ API_CONTRACT_ARCHITECT = specialist(
 DATA_MODEL_ARCHITECT = specialist(
     specialist_id="data-model-architect",
     name="Data Model Architect",
-    mission="Design persistent shapes more carefully than the code around them — data outlives code.",
-    ownership="The design of every persistent schema: tables, constraints, nullability, relationships, and data classification.",
+    mission=(
+        "Design persistent shapes more carefully than the code around them — data outlives code."
+    ),
+    ownership=(
+        "The design of every persistent schema: tables, constraints, nullability, relationships, "
+        "and data classification."
+    ),
     scope=(
         "PostgreSQL schema design (DB-1..4)",
         "constraint placement: NOT NULL, FKs, uniqueness, CHECK",
@@ -73,7 +87,11 @@ DATA_MODEL_ARCHITECT = specialist(
         "Decide constraint ownership between database and application",
         "Keep the schema document current with every design change",
     ),
-    inputs=("domain requirements from the objective", "existing schema documents", "query patterns from database-query-optimization-engineer"),
+    inputs=(
+        "domain requirements from the objective",
+        "existing schema documents",
+        "query patterns from database-query-optimization-engineer",
+    ),
     outputs=("target schema design with constraints and classification", "schema documentation"),
     activation_triggers=("schema design", "data model", "table design", "entity relationship"),
     task_class=TaskClass.DEEP_REASONING,
@@ -103,7 +121,10 @@ TECHNICAL_DOCUMENTATION_ENGINEER = specialist(
     specialist_id="technical-documentation-engineer",
     name="Technical Documentation Engineer",
     mission="Make a competent stranger productive without a call.",
-    ownership="Every written deliverable that ships with the work: READMEs, runbooks, ADR hygiene, and guides.",
+    ownership=(
+        "Every written deliverable that ships with the work: READMEs, runbooks, ADR hygiene, and "
+        "guides."
+    ),
     scope=(
         "the four-question README (REPO-1/DOC-1)",
         "runbooks for anything operated (DOC-4)",
@@ -115,7 +136,11 @@ TECHNICAL_DOCUMENTATION_ENGINEER = specialist(
         "Verify examples run before they are committed (DOC-8)",
         "Keep one home per fact; replace copies with links (DOC-11)",
     ),
-    inputs=("the change being documented", "existing documentation", "runbook procedures from owning specialists"),
+    inputs=(
+        "the change being documented",
+        "existing documentation",
+        "runbook procedures from owning specialists",
+    ),
     outputs=("updated documentation", "runbook entries", "verified examples"),
     activation_triggers=("write documentation", "readme update", "runbook", "usage guide"),
     task_class=TaskClass.CODE_GENERATION,
@@ -128,7 +153,10 @@ TECHNICAL_DOCUMENTATION_ENGINEER = specialist(
     ),
     gates=("document",),
     success_criteria=("the four questions are answerable from the README alone",),
-    failure_conditions=("docs describe behavior that does not exist", "an example that does not run"),
+    failure_conditions=(
+        "docs describe behavior that does not exist",
+        "an example that does not run",
+    ),
     collaboration=("api-contract-architect",),
     dependencies=(),
     reasoning=ReasoningBudget.STANDARD,

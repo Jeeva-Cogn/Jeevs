@@ -46,7 +46,8 @@ def test_nothing_updates_automatically() -> None:
     filesystem writes at all — updating skills/knowledge is human work."""
     import jeevs.intelligence.improvement as module
 
-    source = open(module.__file__, encoding="utf-8").read()
+    with open(module.__file__, encoding="utf-8") as handle:
+        source = handle.read()
     assert "write_text" not in source and "open(" not in source
 
 

@@ -422,7 +422,8 @@ class OrchestrationEngine:
             if not approved:
                 state.status = StepStatus.BLOCKED
                 state.failure_reason = (
-                    f"operator refused escalation: {escalation.resolution_note or 'no reason given'}"
+                    "operator refused escalation: "
+                    f"{escalation.resolution_note or 'no reason given'}"
                 )
                 await self._runs.save(run)
                 return False

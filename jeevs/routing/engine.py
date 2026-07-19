@@ -21,7 +21,7 @@ from a plugin) rather than editing workflow code.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import StrEnum
 
 
@@ -146,7 +146,8 @@ class ModelRouter:
             return f"needs {needed} tokens; budget remaining is {request.remaining_budget}"
         return None
 
-    def route(self, request: RoutingRequest, *, skip: frozenset[str] = frozenset()) -> RoutingDecision:
+    def route(self, request: RoutingRequest, *,
+              skip: frozenset[str] = frozenset()) -> RoutingDecision:
         """Pick a model for ``request``; ``skip`` holds model ids that already
 
         failed at runtime, so retries walk down the fallback chain."""

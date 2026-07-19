@@ -20,6 +20,7 @@ Execution contract:
 
 from __future__ import annotations
 
+import contextlib
 import inspect
 import logging
 from collections.abc import Awaitable, Callable
@@ -130,10 +131,8 @@ class HookRegistry:
         self._hooks[point].sort()
 
         def detach() -> None:
-            try:
+            with contextlib.suppress(ValueError):
                 self._hooks[point].remove(registration)
-            except ValueError:
-                pass
 
         return detach
 

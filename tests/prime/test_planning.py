@@ -7,7 +7,6 @@ from jeevs.prime import PlanningError
 from jeevs.prime.planning import PlanningEngine
 from jeevs.quality import GateRegistry, QualityGate
 from jeevs.routing import ModelRouter
-
 from tests.conftest import item, make_config, objective
 
 
