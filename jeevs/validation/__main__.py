@@ -22,7 +22,6 @@ from jeevs.validation.specs import spec_by_name, specs_for_level
 
 async def _run(level: int, spec_name: str) -> int:
     from jeevs.platform import JeevsPlatform
-
     from jeevs.validation.specs import ProjectSpec
     specs: tuple[ProjectSpec, ...]
     if spec_name:
